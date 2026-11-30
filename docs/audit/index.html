@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security audit — Rampart docs</title><meta name="description" content="Independent security audit scope, findings and triage.">
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body><header class="topbar"><a class="brand" href="../index.html"><span>R</span> RAMPART DOCS</a>
+<nav><a href="https://rampart.pxxl.click">Product ↗</a><a href="https://github.com/hqBrimax/rampart">GitHub ↗</a><a href="https://rampart.pxxl.click/status">Status ↗</a></nav></header>
+<div class="layout"><nav class="side-nav" aria-label="Documentation pages"><div class="nav-group"><span>Start</span><a href="../index.html">Docs home</a><a href="../quickstart/">Quickstart</a><a href="../what/">What it is</a><a href="../try/">Try it</a></div><div class="nav-group"><span>Deployment and proof</span><a href="../deployment/">Deployment</a><a href="../verification/">Verification</a><a href="../guard-matrix/">Guard matrix</a><a href="../release-check/">Release check</a></div><div class="nav-group"><span>Protocol scope</span><a href="../live/">What is live</a><a href="../not-live/">What is not live</a><a href="../oracle/">Oracle path</a><a href="../dbc/">DBC guard</a><a href="../errors/">Refusal codes</a></div><div class="nav-group"><span>Operations</span><a href="../policies/">Policies</a><a href="../accounts/">Program accounts</a><a href="../threat-model/">Threat model</a><a href="../migration/">Migration</a><a href="../roadmap/">Roadmap</a><a href="../non-claims/">Non-claims</a></div><div class="nav-group"><span>Repository docs</span><a href="../audit/" class="on">Security audit</a><a href="../design/">Design system</a><a href="../gaps/">Known gaps</a><a href="../release-protocol/">Release protocol</a><a href="../roadmap-full/">Full roadmap</a><a href="../repo-changelog/">Repo changelog</a><a href="../readme/">README</a></div></nav><main><article><p class="eyebrow">RAMPART / DOCUMENTATION</p><h1>Security audit</h1>
+<p class="lead">Independent security audit scope, findings and triage.</p><h1>Rampart - Security Audit</h1>
+<p><strong>Date:</strong> 2026-11-10 <strong>Auditor:</strong> anvil (independent read of the whole repo) <strong>Scope:</strong> <code>programs/rampart</code>, <code>programs/oracle-mock</code>, <code>client/</code>, CI, docs <strong>Deployed program:</strong> <code>6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr</code> (devnet, upgradeable; authority <code>2QXP…</code>, digest-pinned) <strong>Tests:</strong> 35 (23 integration + 12 DBC snapshot)</p>
+<p>---</p>
+<h2>1. What Rampart is</h2>
+<p>A Solana program that holds an agent's trading capital in program-owned PDAs and enforces a risk policy inside the instruction that moves funds. The claim: the agent signs, the program decides, and a compromised agent key cannot drain the vault.</p>
+<h2>2. Trust model</h2>
+<div class="table-scroll"><table><thead><tr><th>Actor</th><th>Trusted?</th><th>Can do</th></tr></thead><tbody><tr><td><strong>Owner</strong></td><td>Yes</td><td>init, deposit, withdraw, register/unregister agents, freeze, propose/apply policy, refresh reference</td></tr><tr><td><strong>Agent</strong></td><td>No</td><td>request a transfer to an allowlisted destination, within caps, while the price band holds</td></tr><tr><td><strong>Program</strong></td><td>-</td><td>enforce all of the above</td></tr></tbody></table></div>
+<p>The owner is a trusted party by design. Withdraw bypasses freeze; that is the recovery path. This is stated in the docs and in the code comments, and it is a reasonable choice. It means "Rampart removes the agent as a risk, not the owner."</p>
+<h2>3. Findings</h2>
+<p><strong>Status, 10 November 2026 (post-fix):</strong> Finding 0 fixed (suite compiles), Finding 1 fixed with a test, Finding 3 fixed (documented in source), Finding 4 fixed (documented in source), Finding 5 fixed with a test, Finding 6 open (needs a deployment decision). Finding 2 and Finding 7 are unchanged. See <code>CHANGELOG.md</code> for the full record.</p>
+<div class="table-scroll"><table><thead><tr><th>#</th><th>Severity</th><th>Component</th><th>Finding</th><th>Status</th></tr></thead><tbody><tr><td>0</td><td><strong>High</strong></td><td><code>tests/test_rampart.rs</code></td><td><strong>The test suite does not compile. CI has been red since 18 Oct.</strong></td></tr><tr><td>1</td><td>Medium</td><td><code>guarded_transfer</code> / <code>propose_policy</code></td><td><code>epoch_len_slots = 0</code> divides by zero</td></tr><tr><td>2</td><td>Medium</td><td>deployed binary</td><td>Feed not pinned in the binary that is live</td></tr><tr><td>3</td><td>Low</td><td><code>constants.rs</code></td><td>Timelock is ~24 seconds, not a meaningful timelock</td></tr><tr><td>4</td><td>Low</td><td><code>constants.rs</code></td><td>"Daily" cap is ~15 minutes</td></tr><tr><td>5</td><td>Low</td><td><code>pyth.rs</code></td><td>No staleness window</td></tr><tr><td>6</td><td>Info</td><td><code>pyth.rs</code></td><td>Hardcoded Pyth offsets, no program-id check</td></tr><tr><td>7</td><td>Info</td><td>architecture</td><td>An upgradeable authority means a fix reaches the live binary only after a verified upgrade</td></tr></tbody></table></div>
+<p>---</p>
+<h3>Finding 0 - High - the test suite does not compile</h3>
+<p><code>cargo test -p rampart</code> fails to build. Two borrow-checker errors:</p>
+<pre><code>error[E0503]: cannot use `env.feed` because it was mutably borrowed
+   --&gt; programs/rampart/tests/test_rampart.rs:560:57
+error[E0503]: cannot use `env.feed` because it was mutably borrowed
+   --&gt; programs/rampart/tests/test_rampart.rs:588:57</code></pre>
+<p>Both are the same shape:</p>
+<pre><code>assert_custom(
+    guarded_transfer(&amp;mut env, 5_000_000_000, dest, env.feed),
+    E_DEV_TOO_HIGH,
+);</code></pre>
+<p><code>&amp;mut env</code> and <code>env.feed</code> are evaluated in the same call, so the borrow checker rejects it. The fix is one line in each test:</p>
+<pre><code>let feed = env.feed;
+assert_custom(guarded_transfer(&amp;mut env, 5_000_000_000, dest, feed), E_DEV_TOO_HIGH);</code></pre>
+<p><strong>This is not a local problem.</strong> The GitHub Actions <code>build-sbf</code> workflow runs <code>cargo test -p rampart</code> and it fails at the same lines. The last five runs on <code>main</code> are all failures, going back to 18 October - <strong>23 days of red CI</strong>.</p>
+<p><strong>Why it matters more than it looks.</strong> A test suite that does not compile is a test suite that does not run. Every claim in the README about "observed refusals" and every <code>docs/gaps.md</code> statement about what the guards do rests on tests that currently cannot execute. It also means a real regression could land unnoticed, because the gate is already down.</p>
+<p><strong>Fix:</strong> the two-line change above, plus a check that CI is green. This should be the first commit.</p>
+<p>---</p>
+<h3>Finding 1 - Medium - <code>epoch_len_slots = 0</code> divides by zero</h3>
+<p><code>propose_policy</code> validates the caps and the allowlist length, but <strong>not</strong> <code>epoch_len_slots</code>:</p>
+<pre><code>if daily_usd_cap_micro == 0 || per_tx_usd_cap_micro == 0 {
+    return err!(ErrorCode::InvalidCap);
+}
+if allowlist.len() &gt; MAX_ALLOWLIST { ... }
+// epoch_len_slots is not checked
+policy.pending_epoch_len_slots = epoch_len_slots;</code></pre>
+<p><code>apply_policy</code> copies it through unchecked, and both spend paths then do:</p>
+<pre><code>let epoch = clock.slot / policy.epoch_len_slots;</code></pre>
+<p>With <code>epoch_len_slots == 0</code> this is a division by zero, which <strong>aborts the transaction</strong>. The vault is not drained - nothing moves - but it is bricked: no further spend can succeed until the owner applies a policy with a nonzero epoch.</p>
+<p><strong>Impact:</strong> denial of service on the vault. Owner-only, so it is either self-inflicted or requires a compromised owner key. Either way it should not be possible.</p>
+<p><strong>Fix:</strong> reject <code>epoch_len_slots == 0</code> in <code>propose_policy</code> (and defensively in <code>apply_policy</code>). Add a test that proposes <code>0</code> and expects <code>InvalidCap</code>.</p>
+<p>---</p>
+<h3>Finding 2 - Medium - the live binary does not pin the price feed</h3>
+<p>The source is correct:</p>
+<pre><code>if ctx.accounts.price_feed.key() != ctx.accounts.vault.price_feed {
+    return err!(ErrorCode::FeedMismatch);
+}</code></pre>
+<p>The <strong>deployed</strong> program predates this check. <code>docs/gaps.md</code> says so plainly: *"Source now pins the feed pubkey at init and refuses any other account on a spend. Not in the deployed binary."*</p>
+<p>That means the binary that judges can hit accepts any account that decodes as a price. An agent can supply its own feed account.</p>
+<p><strong>Impact:</strong> the price band is computed against an agent-chosen price. The caps are still enforced (they are USD-denominated and use the same feed), so this is not a direct drain - but the deviation guard, which is the point of the Pyth check, is bypassed.</p>
+<p><strong>Fix:</strong> deploy the current source under a new program id. This is already the planned path; the audit confirms it is the highest-value deployment.</p>
+<p>---</p>
+<h3>Finding 3 - Low - the timelock is ~24 seconds</h3>
+<p><code>DEFAULT_TIMELOCK_SLOTS = 60</code>. At Solana's ~400 ms slot time that is roughly <strong>24 seconds</strong>. A timelock is supposed to give people time to react; 24 seconds does not.</p>
+<p>This is a defense-in-depth control for a trusted owner, so the severity is low. But if the design intent is "policy changes cannot happen overnight," the constant does not deliver that.</p>
+<p><strong>Fix:</strong> raise it (hours, not slots-per-second), or document that this is a deliberately short default and that the owner is expected to choose their own.</p>
+<p>---</p>
+<h3>Finding 4 - Low - the "daily" cap is ~15 minutes</h3>
+<p><code>DEFAULT_EPOCH_SLOTS = 2160</code>. That is about <strong>15 minutes</strong>, and the error code is <code>DailyCapExceeded</code>.</p>
+<p>Either the name or the constant is wrong. A 15-minute cap resets four times an hour, which makes it a *rate limit*, not a daily cap - and a much weaker guard than the name implies.</p>
+<p><strong>Fix:</strong> decide which one is intended. If it is a daily cap, the constant should be near a day of slots. If it is a rate limit, rename the error and the docs.</p>
+<p>---</p>
+<h3>Finding 5 - Low - no staleness window</h3>
+<p><code>decode_price</code> requires <code>status == TRADING</code>, but a feed can report trading and simply not have published. A stale price passes the band check.</p>
+<p>Documented in <code>gaps.md</code>. Real, and it matters more once the feed pin is deployed (because the pin makes the feed identity trustworthy, not the data).</p>
+<p><strong>Fix:</strong> record the publish slot/offset from the Pyth account and reject anything older than a threshold.</p>
+<p>---</p>
+<h3>Finding 6 - Info - Pyth decoding is layout-dependent</h3>
+<p><code>pyth.rs</code> reads <code>expo @ 0x14</code>, <code>price @ 0x30</code>, <code>status @ 0x44</code> and does not check the account's owner or the Pyth program id. That is fine for the mock (which writes the same layout), but it means the decode is only as trustworthy as the account handed in - which is exactly what Finding 2 is about.</p>
+<p><strong>Fix:</strong> once the feed is pinned (Finding 2), the layout assumption becomes acceptable. A program-id check on the pinned feed would be belt-and-braces.</p>
+<p>---</p>
+<h3>Finding 7 - Info - immutability is a double edge</h3>
+<p>The devnet program's upgrade authority is <code>2QXPxqAR41JEDdPgdQp2MX3S4F26xNAX4uDn2sqtvS5h</code> (Option tag 1, Some). It is not the system program. A fix reaches the live binary only through a verified upgrade by that authority, or a new program id. Earlier text claiming <code>--final</code> and a system-program authority was wrong.</p>
+<p>It also means Findings 1-6 cannot be fixed in place. Every one of them requires a new program id and a migration. That is the single most important operational fact about Rampart: <strong>source fixes do not reach the deployed program.</strong></p>
+<p>---</p>
+<h2>4. What is done well</h2>
+<ul><li><strong>Honesty as a design input.</strong> The README, <code>docs/gaps.md</code>, and the docs site</li></ul>
+<p>separate *live* / *source-only* / *not-live* and publish the gaps. The "non-claims" page lists what the program does not do. This is rare and it is the most valuable thing in the repo.</p>
+<ul><li><strong>The agent registry is validated properly.</strong> <code>load_agent</code> checks the PDA</li></ul>
+<p>derivation, deserializes, verifies the vault and key match, and checks <code>active</code>. A never-registered key gets a named error, not a generic failure.</p>
+<ul><li><strong>The treasury is a derived PDA with an address constraint</strong>, not a passed-in</li></ul>
+<p>account. The destination cannot be the treasury.</p>
+<ul><li><strong>Arithmetic is guarded.</strong> <code>checked_add</code> on the spend, <code>checked_mul</code> in the price</li></ul>
+<p>math, <code>u128</code> intermediates, and a saturating <code>pow10</code>.</p>
+<ul><li><strong>Zero-copy deserialization is length-checked first.</strong> <code>dbc.rs</code> explains exactly</li></ul>
+<p>why: <code>try_deserialize</code> panics on a wrong-sized buffer, so the program would abort instead of returning an error. Checking the length first converts a malformed account into <code>NotADbcPool</code>.</p>
+<ul><li><strong>Meteora dependency is pinned to an exact rev</strong>, with a comment explaining that</li></ul>
+<p>the DBC account layouts are a security boundary, not a build detail.</p>
+<ul><li><strong>The DBC band is designed against a real attack.</strong> <code>MAX_DBC_PROGRESS_BPS</code> is not</li></ul>
+<p>a round number - it is placed below the graduation threshold specifically to stop a "finish this one, it's nearly there" graduation bot. The comment explains the reasoning.</p>
+<ul><li><strong>The demo server is careful.</strong> Timing-safe token compare, API-key redaction in</li></ul>
+<p>every error path, and the spend endpoints gated behind <code>RAMPART_RUN_TOKEN</code>.</p>
+<ul><li><strong>Every error has a stable, named code.</strong> The README publishes the table.</li></ul>
+<h2>5. Recommendations, in priority order</h2>
+<ol><li><strong>Fix the two-line borrow error and get CI green.</strong> The test gate is down; everything else is measured against a baseline that is not running.</li><li><strong>Deploy the current source under a new program id.</strong> This is the only way</li></ol>
+<p>Findings 2, 5 and 6 reach production. Nothing else matters as much.</p>
+<ol><li><strong>Reject <code>epoch_len_slots == 0</code></strong> in <code>propose_policy</code>, with a test. Small fix,</li></ol>
+<p>prevents a self-inflicted brick.</p>
+<ol><li><strong>Resolve the "daily cap" mismatch</strong> - rename it or change the constant.</li><li><strong>Add a staleness window</strong> once the feed is pinned.</li><li><strong>Raise the timelock</strong> or document the short default as deliberate.</li><li><strong>Add a Pyth program-id check</strong> on the pinned feed.</li><li><strong>Keep the gaps document updated</strong> with each deployment, and record which</li></ol>
+<p>program id each statement applies to.</p>
+<h2>6. What this audit did not cover</h2>
+<ul><li>The Meteora DBC program itself (treated as a pinned external dependency).</li><li>Economic/game-theoretic analysis of the policy parameters.</li><li>The frontend beyond the server that drives it.</li><li>A formal verification pass. The arithmetic is reviewed by reading, not by proof.</li></ul>
+<p>The DBC path is source and CI only; it was reviewed as source, not as a deployed artifact.</p><footer><a href="../index.html">Docs index</a> · Solana devnet · No mainnet · No token</footer></article></main></div></body></html>
