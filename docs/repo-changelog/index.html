@@ -1,60 +1,72 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Repo changelog — Rampart docs</title><meta name="description" content="Full repository changelog and dated decisions.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css"></head>
-<body><header class="topbar"><a class="brand" href="../index.html"><span>R</span> RAMPART DOCS</a>
-<nav><a href="https://rampart.pxxl.click">Product ↗</a><a href="https://github.com/hqBrimax/rampart">GitHub ↗</a><a href="https://rampart.pxxl.click/status">Status ↗</a></nav></header>
-<div class="layout"><nav class="side-nav" aria-label="Documentation pages"><div class="nav-group"><span>Start</span><a href="../index.html">Docs home</a><a href="../quickstart/">Quickstart</a><a href="../what/">What it is</a><a href="../try/">Try it</a></div><div class="nav-group"><span>Deployment and proof</span><a href="../deployment/">Deployment</a><a href="../verification/">Verification</a><a href="../guard-matrix/">Guard matrix</a><a href="../release-check/">Release check</a></div><div class="nav-group"><span>Protocol scope</span><a href="../live/">What is live</a><a href="../not-live/">What is not live</a><a href="../oracle/">Oracle path</a><a href="../dbc/">DBC guard</a><a href="../errors/">Refusal codes</a></div><div class="nav-group"><span>Operations</span><a href="../policies/">Policies</a><a href="../accounts/">Program accounts</a><a href="../threat-model/">Threat model</a><a href="../migration/">Migration</a><a href="../roadmap/">Roadmap</a><a href="../non-claims/">Non-claims</a></div><div class="nav-group"><span>Repository docs</span><a href="../audit/">Security audit</a><a href="../design/">Design system</a><a href="../gaps/">Known gaps</a><a href="../release-protocol/">Release protocol</a><a href="../roadmap-full/">Full roadmap</a><a href="../repo-changelog/" class="on">Repo changelog</a><a href="../readme/">README</a></div></nav><main><article><p class="eyebrow">RAMPART / DOCUMENTATION</p><h1>Repo changelog</h1>
-<p class="lead">Full repository changelog and dated decisions.</p><h1>Rampart — Product docs cutover, 30 November 2026</h1>
-<p>Documentation moved out of the product site into a standalone docs site at https://nathanoyewole.github.io/rampart-docs-site/ . The private source repo is <code>NathanOyewole/rampart-docs</code>; the public generated build is <code>NathanOyewole/rampart-docs-site</code>.</p>
-<h2>Changed</h2>
+<body data-prefix="../"><a class="skip-link" href="#content">Skip to content</a>
+<div class="scroll-progress"><span></span></div>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">R</span><span>RAMPART <em>DOCS</em></span></a>
+  <button class="search-trigger" type="button" data-open-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <nav class="top-links" aria-label="External links">
+    <a href="https://rampart.pxxl.click" target="_blank" rel="noreferrer">Product ↗</a>
+    <a href="https://github.com/hqBrimax/rampart" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <a href="https://github.com/NathanOyewole/rampart-docs" target="_blank" rel="noreferrer">Source ↗</a>
+  </nav>
+  <div class="status-chip"><span class="dot"></span> DEVNET · PINNED</div>
+</header>
+<div class="mobile-overlay" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav-tree" aria-label="Documentation pages"><div class="nav-group"><span>Start</span><a href="../index.html">Docs home</a><a href="../quickstart/">Quickstart</a><a href="../what/">What it is</a><a href="../try/">Try it</a></div><div class="nav-group"><span>Deployment and proof</span><a href="../deployment/">Deployment</a><a href="../verification/">Verification</a><a href="../guard-matrix/">Guard matrix</a><a href="../release-check/">Release check</a></div><div class="nav-group"><span>Protocol scope</span><a href="../live/">What is live</a><a href="../not-live/">What is not live</a><a href="../oracle/">Oracle path</a><a href="../dbc/">DBC guard</a><a href="../errors/">Refusal codes</a></div><div class="nav-group"><span>Operations</span><a href="../policies/">Policies</a><a href="../accounts/">Program accounts</a><a href="../threat-model/">Threat model</a><a href="../migration/">Migration</a><a href="../roadmap/">Roadmap</a><a href="../non-claims/">Non-claims</a></div><div class="nav-group"><span>Repository docs</span><a href="../audit/">Security audit</a><a href="../design/">Design system</a><a href="../gaps/">Known gaps</a><a href="../release-protocol/">Release protocol</a><a href="../roadmap-full/">Full roadmap</a><a href="../repo-changelog/" class="on">Repo changelog</a><a href="../readme/">README</a></div></nav></aside>
+  <main id="content">
+    <div class="breadcrumb">DOCS / REPOSITORY DOCS / <b>Repo changelog</b></div>
+    <article class="doc">
+      <header class="doc-head"><div class="badges"><span class="badge devnet">Devnet</span><span class="badge plain">No mainnet</span></div><h1>Repo changelog</h1><p class="lead">Full repository changelog and dated decisions.</p></header>
+      <div class="doc-body"><p>Documentation moved out of the product site into a standalone docs site at https://nathanoyewole.github.io/rampart-docs-site/ . The private source repo is <code>NathanOyewole/rampart-docs</code>; the public generated build is <code>NathanOyewole/rampart-docs-site</code>.</p>
+<h2 id="changed">Changed</h2>
 <ul><li><code>client/web/src/main.tsx</code>: removed the in-app Docs route and added a redirect for <code>/docs</code> and <code>/docs/*</code> to the external docs site.</li><li><code>client/web/src/App.tsx</code>, <code>whitepaper.tsx</code>, <code>pages.tsx</code>: every Docs link now points to the external site with an arrow.</li><li><code>client/web/src/changelog.ts</code>: added the public-facing entry for the cutover.</li><li><code>client/web/src/docs.tsx</code>: removed from the product build.</li><li><code>client/deployment-pin.json</code>: dropped the deleted docs component from the verifier document scan.</li><li><code>README.md</code>: documented the external docs site and redirect behaviour.</li></ul>
-<h2>Verified</h2>
+<h2 id="verified">Verified</h2>
 <ul><li><code>python3 scripts/verify-deployment.py</code>: PASS on two RPCs.</li><li><code>pnpm --dir client run typecheck</code> and <code>pnpm --dir client run build:web</code>: passed.</li></ul>
-<h2>Boundaries</h2>
+<h2 id="boundaries">Boundaries</h2>
 <p>No deployment, no mainnet, no wallet, no program change. Docs are external; the product site only links and redirects.</p>
-<p>---</p>
-<h1>Rampart — Fresh-tester release check, 30 November 2026</h1>
+<hr>
 <p>A public note on docs/deployed drift made the release bar concrete: give a new tester only the quickstart, ask them to match documented live claims to the pinned build, and record the first step they cannot verify.</p>
-<h2>Added</h2>
+<h2 id="added">Added</h2>
 <ul><li><code>docs/RELEASE-CHECK.md</code>: tester protocol, evidence rules, stop-at-first-mismatch rule, output template and exit criteria.</li><li><code>client/deployment-pin.json</code>: release check added to verifier document scan.</li><li><code>README.md</code>: release check documented and listed in layout.</li></ul>
-<h2>Verified</h2>
+<h2 id="verified">Verified</h2>
 <ul><li><code>python3 scripts/verify-deployment.py</code>: PASS on two RPCs; release check file contains no stale deployment claims.</li><li>No code, deployment or wallet changes.</li></ul>
-<h2>Boundaries</h2>
+<h2 id="boundaries">Boundaries</h2>
 <p>Devnet only. No mainnet, no wallet, no keys, no token claims. This is a release check, not an audit.</p>
-<p>---</p>
-<h1>Rampart — Public-site deployment wording and verifier coverage, 30 November 2026</h1>
+<hr>
 <p>The public site still described the devnet deployment as immutable, with a renounced or system-program authority. On-chain state and <code>client/deployment-pin.json</code> say the binary is upgradeable, authority <code>2QXP…</code>, digest <code>78655ed3…ace59</code>. Earlier site wording was wrong.</p>
-<h2>Changed</h2>
+<h2 id="changed">Changed</h2>
 <ul><li><code>client/web/src/App.tsx</code>, <code>docs.tsx</code>, <code>whitepaper.tsx</code>, <code>changelog.ts</code>: corrected deployment claims. The site now says digest-pinned, upgradeable, authority <code>2QXP…</code>.</li><li><code>client/deployment-pin.json</code>: added the four public web source files to the verifier's document scan and added the stale authority phrase <code>renounced</code> to forbidden claims; earlier wording was wrong.</li><li><code>README.md</code>: documented the expanded scan.</li></ul>
-<h2>Verified</h2>
+<h2 id="verified">Verified</h2>
 <ul><li><code>python3 scripts/verify-deployment.py</code>: PASS on two RPCs; docs and web source contain no stale deployment claims.</li><li><code>pnpm --dir client run typecheck</code>: passed.</li><li><code>cargo test -p rampart</code>: 40 tests passed (3 unit, 12 DBC snapshot, 25 litesvm integration).</li></ul>
-<h2>Boundaries</h2>
+<h2 id="boundaries">Boundaries</h2>
 <p>No deployment, no mainnet, no wallet, no program change. The pinned binary remains upgradeable and identified by digest. Source-only capabilities remain source-only.</p>
-<p>---</p>
-<h1>Rampart — Repository metadata and discoverability, 26 November 2026</h1>
+<hr>
 <p>A DevSpot repo assessment flagged missing test structure, containerization and a declared tech stack. Those were metadata/discoverability gaps, not missing capabilities: Rust tests and <code>client/Dockerfile</code> already existed. This entry makes them explicit without changing deployed behaviour.</p>
-<h2>Added</h2>
+<h2 id="added">Added</h2>
 <ul><li><code>README.md</code> now has a Tech stack table: Rust/Anchor/Solana, TypeScript/Node/pnpm/Vite/Express, Python verifier, GitHub Actions, devnet-only.</li><li><code>README.md</code> now has reproducible local commands for SBF builds, <code>cargo test -p rampart</code>, TypeScript check and the deployment verifier.</li><li><code>docker-compose.yml</code> builds the existing <code>client/Dockerfile</code>; it is a local wrapper, not a second deploy path. No secrets are written into the image.</li><li>GitHub topics: <code>solana</code>, <code>anchor</code>, <code>rust</code>, <code>typescript</code>, <code>security</code>, <code>policy-engine</code>, <code>devnet</code>, <code>smart-contracts</code>.</li></ul>
-<h2>Verified</h2>
+<h2 id="verified">Verified</h2>
 <ul><li>Deployment verifier: PASS on both RPCs; digest <code>78655ed3…ace59</code>, authority <code>2QXP…</code>, slot <code>502362992</code>; docs contain no stale deployment claims.</li><li><code>pnpm --dir client run typecheck</code>: passed.</li><li><code>cargo test -p rampart</code>: 40 tests passed (3 unit, 12 DBC snapshot, 25 litesvm integration).</li></ul>
-<h2>Boundaries</h2>
+<h2 id="boundaries">Boundaries</h2>
 <p>No new deployment, no mainnet, no main-wallet access, no program change. The deployed binary remains upgradeable and identified by the pinned digest. Source-only capabilities remain source-only.</p>
-<p>---</p>
-<h1>Rampart — Verification and status pin, 25 November 2026</h1>
+<hr>
 <p>This entry records the deployment-verification work, the adversarial guard matrix, and the live status pin. No new program deployment, no mainnet, and no new on-chain capability.</p>
-<h2>Added</h2>
+<h2 id="added">Added</h2>
 <ul><li><code>client/deployment-pin.json</code>: program ID, ProgramData <code>H8Yu9Big…</code>, slot <code>502362992</code>, authority <code>2QXP…</code>, ELF digest <code>78655ed3…ace59</code>.</li><li><code>scripts/verify-deployment.py</code>: reads ProgramData from two RPCs, checks agreement, scans docs for stale claims.</li><li><code>.github/workflows/verify-deployment.yml</code>: push, PR and daily.</li><li><code>client/redteam.ts</code>: adversarial guard matrix — 10 deployed guards, fresh keypairs, raw <code>skipPreflight</code> transactions.</li><li><code>docs/evidence/guard-matrix.md</code>: verified results.</li><li><code>.github/workflows/guard-matrix.yml</code>: weekly and manual; verifies the pin before spending devnet SOL, confirms every signature on two RPCs, uploads evidence.</li><li><code>/api/status</code> reports a <code>deployment</code> object with <code>matchesPin</code>.</li></ul>
-<h2>Corrected</h2>
+<h2 id="corrected">Corrected</h2>
 <ul><li>Corrected the earlier deployment-authority claim in README, AUDIT, CHANGELOG, ROADMAP and <code>docs/gaps.md</code>. Authority is <code>2QXP…</code>, Option tag <code>1</code>; the binary is upgradeable and identified by digest.</li><li>Reclassified feed identity and freshness as tester-side setup, not enforced checks on the deployed binary.</li><li>Marked the price path as excluded from verification claims: the deployed Pyth decoder reads the wrong fields.</li></ul>
-<h2>Verified</h2>
+<h2 id="verified">Verified</h2>
 <ul><li>Guard matrix: 10/10 cases finalized on both <code>api.devnet.solana.com</code> and <code>devnet.rpcpool.com</code> with matching codes (<code>0</code>, <code>6004</code>, <code>6006</code>, <code>6007</code>, <code>6001</code>, <code>6016</code>, <code>6005</code>, <code>0</code>, <code>6008</code>, <code>6003</code>).</li><li>Deployment verifier passes on both RPCs; negative-tested with a corrupted pin.</li><li>CI: <code>verify-deployment</code> run <code>45626861018</code> on <code>03a8e88</code> success; <code>guard-matrix</code> run <code>45393027438</code> on <code>5dcabf4</code> success.</li><li>After host redeploy, <code>/api/status</code> returns <code>deployment.matchesPin: true</code> and a <code>deployment pin</code> check at <code>ok</code>.</li></ul>
-<h2>Boundaries</h2>
+<h2 id="boundaries">Boundaries</h2>
 <p>Devnet only. No mainnet deployment. Feed pin, staleness, reference refresh and DBC remain source-only. The price path is not a security boundary on the deployed binary.</p>
-<p>---</p>
-<h1>Rampart — Readiness and documentation update, 17 November 2026</h1>
+<hr>
 <p>This entry records the post-deployment-readiness review. It does not claim a new program deployment or a new on-chain security capability.</p>
-<h2>Current-state corrections</h2>
+<h2 id="current-state-corrections">Current-state corrections</h2>
 <ul><li>Updated the roadmap to reflect the passing CI run on the inspected <code>main</code></li></ul>
 <p>commit and the current public Devnet demo.</p>
 <ul><li>Clarified that the deployed program's Pyth decoder predates the</li></ul>
@@ -69,29 +81,28 @@
 <p>issue; private details remain private. Updated the fundraising brief and campaign drafts to use this framing.</p>
 <ul><li>Fundraise terms, page URL, giveaway status and builder testimonials remain</li></ul>
 <p>explicit inputs; no countdown or unsupported claim is approved.</p>
-<h2>Evidence and boundaries</h2>
+<h2 id="evidence-and-boundaries">Evidence and boundaries</h2>
 <ul><li>Public demo: https://rampart.pxxl.click</li><li>Existing Devnet program (authority <code>2QXP…</code>, digest-pinned):</li></ul>
 <p><code>6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr</code></p>
 <ul><li>Inspected successful CI run:</li></ul>
 <p>https://github.com/hqBrimax/rampart/actions/runs/44082330560</p>
 <ul><li>No mainnet deployment, external audit, customer traction, TVL or revenue is</li></ul>
 <p>claimed by this update.</p>
-<p>---</p>
-<h1>Rampart - Audit fixes, 10 November 2026</h1>
+<hr>
 <p>This is the complete record of what the independent audit found and what changed. Written so it can be posted directly.</p>
-<p>---</p>
-<h2>What prompted this</h2>
+<hr>
+<h2 id="what-prompted-this">What prompted this</h2>
 <p>An independent read of the entire Rampart repo (program, oracle mock, client, CI, docs) was done on 10 November 2026. It found eight issues. Five are fixed here, two are documented with a reason, and one requires a deployment.</p>
 <p>The audit itself is in <code>AUDIT.md</code>; the plan is in <code>ROADMAP.md</code>.</p>
-<p>---</p>
-<h2>Fix 1 - CRITICAL - the Pyth decoder read the wrong fields</h2>
+<hr>
+<h2 id="fix-1-critical-the-pyth-decoder-read-the-wrong-fields">Fix 1 - CRITICAL - the Pyth decoder read the wrong fields</h2>
 <p><strong>This is the one that matters most.</strong></p>
 <p>The vault reads a Pyth v2 price account. The offsets in the code were:</p>
-<pre><code>pub const PYTH_EXPO_OFFSET: usize = 0x14;   // correct
+<pre class="copy-block"><button class="copy-btn" type="button">Copy</button><code>pub const PYTH_EXPO_OFFSET: usize = 0x14;   // correct
 pub const PYTH_PRICE_OFFSET: usize = 0x30;  // WRONG
 pub const PYTH_STATUS_OFFSET: usize = 0x44; // WRONG</code></pre>
 <p>The real Pyth v2 layout (verified against <code>pyth-sdk-solana</code> and <code>pyth-client-js</code>, and confirmed by compiling the struct and printing its field offsets) is:</p>
-<pre><code>0x14  exponent        (correct)
+<pre class="copy-block"><button class="copy-btn" type="button">Copy</button><code>0x14  exponent        (correct)
 0x30  ema_price       &lt;- the code read this and called it &quot;price&quot;
 0xD0  agg.price       &lt;- the actual aggregate price
 0xE0  agg.status      &lt;- the actual trading status
@@ -99,56 +110,56 @@ pub const PYTH_STATUS_OFFSET: usize = 0x44; // WRONG</code></pre>
 <p>So the deployed program was reading the <strong>EMA price</strong> and calling it the price, and reading <strong>padding bytes</strong> and calling them the status. The deviation band - the point of the Pyth check - was computed against the wrong field.</p>
 <p><strong>Why the tests did not catch it:</strong> the mock oracle was written to the same wrong offsets. The code and the mock were consistently wrong together. A test that uses a fixture built from the same misunderstanding cannot detect the misunderstanding.</p>
 <p><strong>Fixed:</strong> the offsets now match the real layout, and the mock writes the real layout. A test fixture built from the real struct now backs the tests.</p>
-<p>---</p>
-<h2>Fix 2 - HIGH - the test suite did not compile, and CI had been red for 23 days</h2>
+<hr>
+<h2 id="fix-2-high-the-test-suite-did-not-compile-and-ci-had-been-red-fo">Fix 2 - HIGH - the test suite did not compile, and CI had been red for 23 days</h2>
 <p><code>cargo test -p rampart</code> failed to build:</p>
-<pre><code>error[E0503]: cannot use `env.feed` because it was mutably borrowed
+<pre class="copy-block"><button class="copy-btn" type="button">Copy</button><code>error[E0503]: cannot use `env.feed` because it was mutably borrowed
    --&gt; programs/rampart/tests/test_rampart.rs:560
    --&gt; programs/rampart/tests/test_rampart.rs:588</code></pre>
 <p>Both were the same shape - <code>guarded_transfer(&amp;mut env, ..., env.feed)</code> evaluates <code>&amp;mut env</code> and <code>env.feed</code> in one call, which the borrow checker rejects.</p>
 <p>The GitHub Actions workflow runs <code>cargo test -p rampart</code> and failed at the same two lines. The last five runs on <code>main</code> were failures, going back to 18 October.</p>
 <p><strong>Why it matters more than it looks:</strong> a test suite that does not compile is a test suite that does not run. Every claim about the guards rested on tests that could not execute, and a real regression could land unnoticed because the gate was already down.</p>
 <p><strong>Fixed:</strong> bind <code>let feed = env.feed;</code> before each call. The suite now compiles.</p>
-<p>---</p>
-<h2>Fix 3 - MEDIUM - a zero epoch would divide by zero and brick the vault</h2>
+<hr>
+<h2 id="fix-3-medium-a-zero-epoch-would-divide-by-zero-and-brick-the-vau">Fix 3 - MEDIUM - a zero epoch would divide by zero and brick the vault</h2>
 <p><code>propose_policy</code> validated the caps and the allowlist length, but not the epoch length. Both spend paths then compute:</p>
-<pre><code>let epoch = clock.slot / policy.epoch_len_slots;</code></pre>
+<pre class="copy-block"><button class="copy-btn" type="button">Copy</button><code>let epoch = clock.slot / policy.epoch_len_slots;</code></pre>
 <p>With <code>epoch_len_slots == 0</code> this is a division by zero, which aborts the transaction. The vault is not drained - nothing moves - but it is bricked: no spend can succeed until the owner applies a policy with a non-zero epoch.</p>
 <p><strong>Fixed:</strong> <code>propose_policy</code> now rejects <code>epoch_len_slots == 0</code>, and <code>apply_policy</code> checks it again defensively (so a policy stored by an older program version cannot brick a vault either). A test covers it.</p>
-<p>---</p>
-<h2>Fix 4 - LOW - no staleness window</h2>
+<hr>
+<h2 id="fix-4-low-no-staleness-window">Fix 4 - LOW - no staleness window</h2>
 <p><code>decode_price</code> required <code>status == TRADING</code>, but a feed can report trading and simply not have published. A stale price passed the band check. This was already documented in <code>docs/gaps.md</code>.</p>
 <p><strong>Fixed:</strong> the decoder now reads <code>agg.pub_slot</code>, and every caller checks it against the current slot with a <code>MAX_SLOT_AGE</code> of 150 slots (about a minute). A stale price is refused with a new <code>PriceStale</code> error. A test covers it.</p>
-<p>---</p>
-<h2>Fix 5 - LOW - the "daily" cap is ~15 minutes</h2>
+<hr>
+<h2 id="fix-5-low-the-daily-cap-is-15-minutes">Fix 5 - LOW - the "daily" cap is ~15 minutes</h2>
 <p><code>DEFAULT_EPOCH_SLOTS = 2160</code> is about 15 minutes at 400 ms/slot, but the error is called <code>DailyCapExceeded</code>. Either the name or the constant is wrong.</p>
 <p><strong>Decision:</strong> the error name is kept, because the error codes are published and renaming would shift them. The constant is now documented in place as a <strong>rate limit, not a daily cap</strong> (a real daily cap would be ~216,000 slots). Changing the constant would change behaviour for every existing vault, so it is left for a deliberate migration rather than done silently.</p>
-<p>---</p>
-<h2>Fix 6 - LOW - the timelock is ~24 seconds</h2>
+<hr>
+<h2 id="fix-6-low-the-timelock-is-24-seconds">Fix 6 - LOW - the timelock is ~24 seconds</h2>
 <p><code>DEFAULT_TIMELOCK_SLOTS = 60</code> is about 24 seconds. That is not a meaningful timelock.</p>
 <p><strong>Decision:</strong> documented, not changed. The important context, now written in the source: the timelock is a *defence-in-depth* control for a trusted owner, not the main trust boundary, because <strong>withdraw is owner-signed and untimelocked</strong> - a compromised owner key can take the funds immediately regardless of the timelock. The constant is fixed at init and cannot be changed; a future version should let the owner choose it.</p>
-<p>---</p>
-<h2>Not fixed here, and why</h2>
-<h3>The deployed binary is behind its own source (MEDIUM)</h3>
+<hr>
+<h2 id="not-fixed-here-and-why">Not fixed here, and why</h2>
+<h3 id="the-deployed-binary-is-behind-its-own-source-medium">The deployed binary is behind its own source (MEDIUM)</h3>
 <p>The source has the feed-pin check (<code>FeedMismatch</code>); the <strong>deployed</strong> program at <code>6Ea4Sq...</code> predates it. <code>docs/gaps.md</code> says so plainly.</p>
 <p>The devnet program's upgrade authority is <code>2QXP…</code>, not the system program. A fix reaches the live binary only through a verified upgrade by that authority or a new program id. Earlier text claiming <code>--final</code> and a system-program authority was wrong; corrected 23 Nov 2026 after independent on-chain reads. Every fix above requires a deployment and a digest re-pin.</p>
-<h3>No Pyth program-id check (INFO)</h3>
+<h3 id="no-pyth-program-id-check-info">No Pyth program-id check (INFO)</h3>
 <p>The decoder reads the account layout but does not verify the account is owned by the Pyth program. Once the feed is pinned (the new deployment), the layout assumption becomes acceptable; a program-id check is belt-and-braces and needs a decision about how the mock demo continues to work.</p>
-<h3>Immutability (INFO)</h3>
+<h3 id="immutability-info">Immutability (INFO)</h3>
 <p>The deployed binary is not immutable, but every fix above is source-only until a digest-verified upgrade or a new program id is deployed. That is the most important operational fact about Rampart.</p>
-<p>---</p>
-<h2>Compatibility notes</h2>
+<hr>
+<h2 id="compatibility-notes">Compatibility notes</h2>
 <ul><li><strong>Error codes above 6026 are unchanged.</strong> <code>PriceStale</code> was appended at the end of</li></ul>
 <p>the enum (6027) rather than inserted, because the codes are published. Inserting it would have shifted <code>PriceExponentInvalid</code> and everything after it.</p>
 <ul><li><strong><code>init_vault</code> and the policy instructions are unchanged</strong>, so the IDL and the</li></ul>
 <p>client keep working.</p>
 <ul><li><strong>The mock oracle's layout changed.</strong> Anyone running the demo against the old mock</li></ul>
 <p>must rebuild it.</p>
-<h2>Verification</h2>
+<h2 id="verification">Verification</h2>
 <ul><li><code>cargo check -p rampart</code> - clean</li><li><code>cargo test -p rampart --no-run</code> - the suite compiles (it did not before)</li><li><code>cargo test -p rampart --test test_dbc_snapshot</code> - 12/12 pass</li><li>The integration tests require <code>cargo-build-sbf</code> (the CI builds the <code>.so</code> first);</li></ul>
 <p>CI is the gate for those.</p>
-<h2>Files changed</h2>
-<pre><code>programs/rampart/src/pyth.rs                    offsets + pub_slot + freshness check
+<h2 id="files-changed">Files changed</h2>
+<pre class="copy-block"><button class="copy-btn" type="button">Copy</button><code>programs/rampart/src/pyth.rs                    offsets + pub_slot + freshness check
 programs/rampart/src/error.rs                   PriceStale appended
 programs/rampart/src/constants.rs               timelock and epoch documented
 programs/rampart/src/instructions/init_vault.rs         freshness check
@@ -157,4 +168,27 @@ programs/rampart/src/instructions/guarded_transfer.rs   freshness check
 programs/rampart/src/instructions/propose_policy.rs    reject epoch_len_slots == 0
 programs/rampart/src/instructions/apply_policy.rs      defensive epoch check
 programs/oracle-mock/src/lib.rs                real layout + pub_slot
-programs/rampart/tests/test_rampart.rs         compile fix, new fixtures, 2 new tests</code></pre><footer><a href="../index.html">Docs index</a> · Solana devnet · No mainnet · No token</footer></article></main></div></body></html>
+programs/rampart/tests/test_rampart.rs         compile fix, new fixtures, 2 new tests</code></pre></div>
+      <nav class="pager"><a class="previous" href="../roadmap-full/"><small>previous</small>Full roadmap</a><a class="next" href="../readme/"><small>next</small>README</a></nav>
+    </article>
+  </main>
+  <aside class="rail">
+      <section class="rail-section"><div class="rail-title">On this page</div><nav class="toc" aria-label="On this page"><a href="#changed">Changed</a><a href="#verified">Verified</a><a href="#boundaries">Boundaries</a><a href="#added">Added</a><a href="#verified">Verified</a><a href="#boundaries">Boundaries</a><a href="#changed">Changed</a><a href="#verified">Verified</a><a href="#boundaries">Boundaries</a><a href="#added">Added</a><a href="#verified">Verified</a><a href="#boundaries">Boundaries</a><a href="#added">Added</a><a href="#corrected">Corrected</a><a href="#verified">Verified</a><a href="#boundaries">Boundaries</a><a href="#current-state-corrections">Current-state corrections</a><a href="#evidence-and-boundaries">Evidence and boundaries</a><a href="#what-prompted-this">What prompted this</a><a href="#fix-1-critical-the-pyth-decoder-read-the-wrong-fields">Fix 1 - CRITICAL - the Pyth decoder read the wrong fields</a><a href="#fix-2-high-the-test-suite-did-not-compile-and-ci-had-been-red-fo">Fix 2 - HIGH - the test suite did not compile, and CI had been red for 23 days</a><a href="#fix-3-medium-a-zero-epoch-would-divide-by-zero-and-brick-the-vau">Fix 3 - MEDIUM - a zero epoch would divide by zero and brick the vault</a><a href="#fix-4-low-no-staleness-window">Fix 4 - LOW - no staleness window</a><a href="#fix-5-low-the-daily-cap-is-15-minutes">Fix 5 - LOW - the &quot;daily&quot; cap is ~15 minutes</a><a href="#fix-6-low-the-timelock-is-24-seconds">Fix 6 - LOW - the timelock is ~24 seconds</a><a href="#not-fixed-here-and-why">Not fixed here, and why</a><a href="#the-deployed-binary-is-behind-its-own-source-medium">The deployed binary is behind its own source (MEDIUM)</a><a href="#no-pyth-program-id-check-info">No Pyth program-id check (INFO)</a><a href="#immutability-info">Immutability (INFO)</a><a href="#compatibility-notes">Compatibility notes</a><a href="#verification">Verification</a><a href="#files-changed">Files changed</a></nav></section>
+      <section class="rail-section"><div class="rail-title">Deployment pin</div><div class="pin-card">
+        <span>ELF digest</span><code>78655ed3…ace59</code><span>Upgrade authority</span><code>2QXP…S5h</code>
+        <a href="../deployment/">Verify identity →</a>
+      </div></section>
+      <section class="rail-section"><div class="rail-title">Trust checks</div><div class="rail-links">
+        <a href="../verification/">Verification commands</a>
+        <a href="../guard-matrix/">Guard matrix evidence</a>
+        <a href="../release-check/">Release check protocol</a>
+        <a href="https://rampart.pxxl.click/status" target="_blank" rel="noreferrer">Live status ↗</a>
+      </div></section>
+    </aside>
+</div>
+<footer class="site-footer"><span>Rampart docs · Solana devnet · no mainnet · no token</span><span>Built from public evidence and pinned identities</span></footer>
+<div class="search-modal" hidden><div class="search-panel" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="search-row"><input class="search-input" type="search" placeholder="Search docs, commands, codes…" autocomplete="off"><button class="search-close" type="button" data-close-search>ESC</button></div>
+  <div class="search-results"></div>
+</div></div>
+<script src="../assets/app.js" defer></script></body></html>

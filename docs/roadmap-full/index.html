@@ -1,44 +1,61 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Full roadmap — Rampart docs</title><meta name="description" content="Full roadmap with deployment and source boundaries.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css"></head>
-<body><header class="topbar"><a class="brand" href="../index.html"><span>R</span> RAMPART DOCS</a>
-<nav><a href="https://rampart.pxxl.click">Product ↗</a><a href="https://github.com/hqBrimax/rampart">GitHub ↗</a><a href="https://rampart.pxxl.click/status">Status ↗</a></nav></header>
-<div class="layout"><nav class="side-nav" aria-label="Documentation pages"><div class="nav-group"><span>Start</span><a href="../index.html">Docs home</a><a href="../quickstart/">Quickstart</a><a href="../what/">What it is</a><a href="../try/">Try it</a></div><div class="nav-group"><span>Deployment and proof</span><a href="../deployment/">Deployment</a><a href="../verification/">Verification</a><a href="../guard-matrix/">Guard matrix</a><a href="../release-check/">Release check</a></div><div class="nav-group"><span>Protocol scope</span><a href="../live/">What is live</a><a href="../not-live/">What is not live</a><a href="../oracle/">Oracle path</a><a href="../dbc/">DBC guard</a><a href="../errors/">Refusal codes</a></div><div class="nav-group"><span>Operations</span><a href="../policies/">Policies</a><a href="../accounts/">Program accounts</a><a href="../threat-model/">Threat model</a><a href="../migration/">Migration</a><a href="../roadmap/">Roadmap</a><a href="../non-claims/">Non-claims</a></div><div class="nav-group"><span>Repository docs</span><a href="../audit/">Security audit</a><a href="../design/">Design system</a><a href="../gaps/">Known gaps</a><a href="../release-protocol/">Release protocol</a><a href="../roadmap-full/" class="on">Full roadmap</a><a href="../repo-changelog/">Repo changelog</a><a href="../readme/">README</a></div></nav><main><article><p class="eyebrow">RAMPART / DOCUMENTATION</p><h1>Full roadmap</h1>
-<p class="lead">Full roadmap with deployment and source boundaries.</p><h1>Rampart roadmap</h1>
-<p>Companion to <code>AUDIT.md</code>. This roadmap separates the deployed product, source-only work, and the next delivery milestones. Dates are planning targets, not promises.</p>
-<h2>Current state — 17 November 2026</h2>
+<body data-prefix="../"><a class="skip-link" href="#content">Skip to content</a>
+<div class="scroll-progress"><span></span></div>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">R</span><span>RAMPART <em>DOCS</em></span></a>
+  <button class="search-trigger" type="button" data-open-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <nav class="top-links" aria-label="External links">
+    <a href="https://rampart.pxxl.click" target="_blank" rel="noreferrer">Product ↗</a>
+    <a href="https://github.com/hqBrimax/rampart" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <a href="https://github.com/NathanOyewole/rampart-docs" target="_blank" rel="noreferrer">Source ↗</a>
+  </nav>
+  <div class="status-chip"><span class="dot"></span> DEVNET · PINNED</div>
+</header>
+<div class="mobile-overlay" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav-tree" aria-label="Documentation pages"><div class="nav-group"><span>Start</span><a href="../index.html">Docs home</a><a href="../quickstart/">Quickstart</a><a href="../what/">What it is</a><a href="../try/">Try it</a></div><div class="nav-group"><span>Deployment and proof</span><a href="../deployment/">Deployment</a><a href="../verification/">Verification</a><a href="../guard-matrix/">Guard matrix</a><a href="../release-check/">Release check</a></div><div class="nav-group"><span>Protocol scope</span><a href="../live/">What is live</a><a href="../not-live/">What is not live</a><a href="../oracle/">Oracle path</a><a href="../dbc/">DBC guard</a><a href="../errors/">Refusal codes</a></div><div class="nav-group"><span>Operations</span><a href="../policies/">Policies</a><a href="../accounts/">Program accounts</a><a href="../threat-model/">Threat model</a><a href="../migration/">Migration</a><a href="../roadmap/">Roadmap</a><a href="../non-claims/">Non-claims</a></div><div class="nav-group"><span>Repository docs</span><a href="../audit/">Security audit</a><a href="../design/">Design system</a><a href="../gaps/">Known gaps</a><a href="../release-protocol/">Release protocol</a><a href="../roadmap-full/" class="on">Full roadmap</a><a href="../repo-changelog/">Repo changelog</a><a href="../readme/">README</a></div></nav></aside>
+  <main id="content">
+    <div class="breadcrumb">DOCS / REPOSITORY DOCS / <b>Full roadmap</b></div>
+    <article class="doc">
+      <header class="doc-head"><div class="badges"><span class="badge devnet">Devnet</span><span class="badge plain">No mainnet</span></div><h1>Full roadmap</h1><p class="lead">Full roadmap with deployment and source boundaries.</p></header>
+      <div class="doc-body"><p>Companion to <code>AUDIT.md</code>. This roadmap separates the deployed product, source-only work, and the next delivery milestones. Dates are planning targets, not promises.</p>
+<h2 id="current-state-17-november-2026">Current state — 17 November 2026</h2>
 <p>Rampart is a Solana program that holds an agent's capital in program-owned PDAs and enforces policy inside the instruction that moves funds.</p>
 <ul><li><strong>Live:</strong> public product site and sponsor-funded Devnet demo at https://rampart.pxxl.click</li><li><strong>Deployed program:</strong> <code>6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr</code>, authority <code>2QXP...</code>, ELF digest-pinned (see <code>client/deployment-pin.json</code>)</li><li><strong>Verified deployed controls:</strong> destination allowlist, per-transaction USD cap, per-epoch USD cap, owner freeze, timelocked policy changes, owner-authorized withdrawal</li><li><strong>Pyth limitation:</strong> the audit found the deployed decoder reads incorrect fields. The corrected offsets, feed pin, staleness window and reference refresh are source-only. Do not represent the deployed Pyth checks as reliable until a corrected binary is deployed and tested.</li><li><strong>Source-only:</strong> feed pin, reference refresh, 150-slot staleness check, Meteora DBC guard</li><li><strong>CI:</strong> <code>build-sbf</code> plus <code>verify-deployment</code> on push, PR and daily; <code>verify-deployment</code> checks two RPCs and the docs for stale authority claims</li><li><strong>Mainnet:</strong> not deployed; no mainnet funds should be used</li></ul>
 <p>The public demo has been reported as tested successfully by the founder. Its public RUN endpoint is rate-limited; the operator token protects RESET, not RUN. The sponsor wallet is server-side and must remain funded and protected.</p>
-<h2>Product delivery — next four weeks</h2>
+<h2 id="product-delivery-next-four-weeks">Product delivery — next four weeks</h2>
 <p>These are proposed milestones for fundraising communication. They must be updated if implementation, review, or external dependencies change.</p>
-<h3>Week 1 — Correct the deployed security boundary</h3>
+<h3 id="week-1-correct-the-deployed-security-boundary">Week 1 — Correct the deployed security boundary</h3>
 <ul><li>Finalize the Pyth decoder correction and account validation in source.</li><li>Review feed identity pinning, publish-slot staleness, and reference refresh.</li><li>Add or confirm regression tests for each security invariant.</li><li>Define the new program ID and migration plan; re-pin the digest before replacing the current deployment.</li><li>Publish a deployment checklist that ties every claim to a program ID and test.</li></ul>
 <p><strong>Exit evidence:</strong> passing CI, reviewed source diff, tests for each guard, and a written Devnet deployment/migration plan. No claim that the corrected guards are live until the new binary is deployed and independently exercised.</p>
-<h3>Week 2 — Deploy and verify the corrected Devnet program</h3>
+<h3 id="week-2-deploy-and-verify-the-corrected-devnet-program">Week 2 — Deploy and verify the corrected Devnet program</h3>
 <ul><li>Deploy the reviewed source under a new program ID or via a verified upgrade by the pinned authority.</li><li>Re-pin <code>client/deployment-pin.json</code> to the new slot, authority and ELF digest.</li><li>Run positive and negative scenarios against that exact ID.</li><li>Capture transaction signatures and explorer links for each demonstrated guard.</li><li>Update the demo configuration, docs, README and old-program deprecation notice.</li><li>Publish a migration guide for vault owners and integrators.</li><li>Keep <code>verify-deployment.py</code> green against the new pin before announcement.</li></ul>
 <p><strong>Exit evidence:</strong> new program ID, reproducible test results, transaction evidence, and documentation that distinguishes old and new deployments.</p>
-<h3>Week 3 — External integration and review</h3>
+<h3 id="week-3-external-integration-and-review">Week 3 — External integration and review</h3>
 <ul><li>Choose one agent framework or integration partner; avoid spreading effort across</li></ul>
 <p>multiple integrations.</p>
 <ul><li>Complete one end-to-end integration example and a developer quickstart.</li><li>Invite independent builders to run the demo and record their feedback with</li></ul>
 <p>permission.</p>
 <ul><li>Scope an external security review against the exact candidate source and binary.</li></ul>
 <p><strong>Exit evidence:</strong> merged integration or reproducible example, named and permissioned feedback, and a written external-review scope. Do not imply an audit has happened until a report exists.</p>
-<h3>Week 4 — Release candidate and distribution</h3>
+<h3 id="week-4-release-candidate-and-distribution">Week 4 — Release candidate and distribution</h3>
 <ul><li>Publish the technical paper, architecture, threat model, limitations and</li></ul>
 <p>migration guide.</p>
 <ul><li>Resolve review findings or document accepted risks.</li><li>Publish a versioned Devnet release candidate and reproducible demo evidence.</li><li>Decide the next gated path: further Devnet iteration, testnet-style validation,</li></ul>
 <p>or mainnet preparation. Mainnet is not an automatic Week 4 outcome.</p>
 <p><strong>Exit evidence:</strong> versioned release candidate, evidence bundle, and an explicit go/no-go decision for the next network stage.</p>
-<h2>Mainnet gate</h2>
+<h2 id="mainnet-gate">Mainnet gate</h2>
 <p>Do not move mainnet SOL until all of the following are true:</p>
 <ol><li>The exact program binary has the corrected Pyth decoder, feed identity check,</li></ol>
 <p>staleness validation and reference-refresh behavior that the docs describe.</p>
 <ol><li>Tests exercise the deployed binary's relevant invariants.</li><li>An external audit reviews the exact release candidate.</li><li>A bug bounty or equivalent disclosure process is established.</li><li>A capped rollout and incident/recovery procedure are documented.</li></ol>
 <p>The Meteora DBC path must either be deployed and verified under the release candidate or remain explicitly out of scope. Rampart does not execute swaps.</p>
-<h2>Business and fundraising track</h2>
+<h2 id="business-and-fundraising-track">Business and fundraising track</h2>
 <p>The protocol is a product primitive; fundraising needs a credible customer and commercial thesis. These are unresolved founder decisions, not facts to invent:</p>
 <ul><li><strong>Initial customer:</strong> identify the first buyer/user profile and the specific</li></ul>
 <p>workflow Rampart protects.</p>
@@ -50,9 +67,32 @@
 <p>position before accepting investment.</p>
 <ul><li><strong>Fundraise:</strong> state the target amount, instrument, runway objective and use of</li></ul>
 <p>funds before opening the campaign.</p>
-<h2>Explicitly not planned</h2>
+<h2 id="explicitly-not-planned">Explicitly not planned</h2>
 <ul><li>A token before a demonstrated product need and product-market fit.</li><li>Mainnet deployment of the current binary without a digest-verified upgrade.</li><li>Claims of users, TVL, revenue, integrations, reviewers or partners without</li></ul>
 <p>verifiable evidence and permission to name them.</p>
 <ul><li>A launch date that outruns the security and deployment gates.</li></ul>
-<h2>One-sentence version</h2>
-<p><strong>Correct the deployed security boundary, prove it on a new Devnet program, integrate with one agent workflow, and earn the right to prepare for mainnet.</strong></p><footer><a href="../index.html">Docs index</a> · Solana devnet · No mainnet · No token</footer></article></main></div></body></html>
+<h2 id="one-sentence-version">One-sentence version</h2>
+<p><strong>Correct the deployed security boundary, prove it on a new Devnet program, integrate with one agent workflow, and earn the right to prepare for mainnet.</strong></p></div>
+      <nav class="pager"><a class="previous" href="../release-protocol/"><small>previous</small>Release protocol</a><a class="next" href="../repo-changelog/"><small>next</small>Repo changelog</a></nav>
+    </article>
+  </main>
+  <aside class="rail">
+      <section class="rail-section"><div class="rail-title">On this page</div><nav class="toc" aria-label="On this page"><a href="#current-state-17-november-2026">Current state — 17 November 2026</a><a href="#product-delivery-next-four-weeks">Product delivery — next four weeks</a><a href="#week-1-correct-the-deployed-security-boundary">Week 1 — Correct the deployed security boundary</a><a href="#week-2-deploy-and-verify-the-corrected-devnet-program">Week 2 — Deploy and verify the corrected Devnet program</a><a href="#week-3-external-integration-and-review">Week 3 — External integration and review</a><a href="#week-4-release-candidate-and-distribution">Week 4 — Release candidate and distribution</a><a href="#mainnet-gate">Mainnet gate</a><a href="#business-and-fundraising-track">Business and fundraising track</a><a href="#explicitly-not-planned">Explicitly not planned</a><a href="#one-sentence-version">One-sentence version</a></nav></section>
+      <section class="rail-section"><div class="rail-title">Deployment pin</div><div class="pin-card">
+        <span>ELF digest</span><code>78655ed3…ace59</code><span>Upgrade authority</span><code>2QXP…S5h</code>
+        <a href="../deployment/">Verify identity →</a>
+      </div></section>
+      <section class="rail-section"><div class="rail-title">Trust checks</div><div class="rail-links">
+        <a href="../verification/">Verification commands</a>
+        <a href="../guard-matrix/">Guard matrix evidence</a>
+        <a href="../release-check/">Release check protocol</a>
+        <a href="https://rampart.pxxl.click/status" target="_blank" rel="noreferrer">Live status ↗</a>
+      </div></section>
+    </aside>
+</div>
+<footer class="site-footer"><span>Rampart docs · Solana devnet · no mainnet · no token</span><span>Built from public evidence and pinned identities</span></footer>
+<div class="search-modal" hidden><div class="search-panel" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="search-row"><input class="search-input" type="search" placeholder="Search docs, commands, codes…" autocomplete="off"><button class="search-close" type="button" data-close-search>ESC</button></div>
+  <div class="search-results"></div>
+</div></div>
+<script src="../assets/app.js" defer></script></body></html>

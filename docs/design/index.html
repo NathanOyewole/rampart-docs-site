@@ -1,26 +1,66 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Design system — Rampart docs</title><meta name="description" content="Product principles and visual design system.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css"></head>
-<body><header class="topbar"><a class="brand" href="../index.html"><span>R</span> RAMPART DOCS</a>
-<nav><a href="https://rampart.pxxl.click">Product ↗</a><a href="https://github.com/hqBrimax/rampart">GitHub ↗</a><a href="https://rampart.pxxl.click/status">Status ↗</a></nav></header>
-<div class="layout"><nav class="side-nav" aria-label="Documentation pages"><div class="nav-group"><span>Start</span><a href="../index.html">Docs home</a><a href="../quickstart/">Quickstart</a><a href="../what/">What it is</a><a href="../try/">Try it</a></div><div class="nav-group"><span>Deployment and proof</span><a href="../deployment/">Deployment</a><a href="../verification/">Verification</a><a href="../guard-matrix/">Guard matrix</a><a href="../release-check/">Release check</a></div><div class="nav-group"><span>Protocol scope</span><a href="../live/">What is live</a><a href="../not-live/">What is not live</a><a href="../oracle/">Oracle path</a><a href="../dbc/">DBC guard</a><a href="../errors/">Refusal codes</a></div><div class="nav-group"><span>Operations</span><a href="../policies/">Policies</a><a href="../accounts/">Program accounts</a><a href="../threat-model/">Threat model</a><a href="../migration/">Migration</a><a href="../roadmap/">Roadmap</a><a href="../non-claims/">Non-claims</a></div><div class="nav-group"><span>Repository docs</span><a href="../audit/">Security audit</a><a href="../design/" class="on">Design system</a><a href="../gaps/">Known gaps</a><a href="../release-protocol/">Release protocol</a><a href="../roadmap-full/">Full roadmap</a><a href="../repo-changelog/">Repo changelog</a><a href="../readme/">README</a></div></nav><main><article><p class="eyebrow">RAMPART / DOCUMENTATION</p><h1>Design system</h1>
-<p class="lead">Product principles and visual design system.</p><h1>Rampart design system</h1>
-<h2>Product principles</h2>
+<body data-prefix="../"><a class="skip-link" href="#content">Skip to content</a>
+<div class="scroll-progress"><span></span></div>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html"><span class="brand-mark">R</span><span>RAMPART <em>DOCS</em></span></a>
+  <button class="search-trigger" type="button" data-open-search><span>Search docs</span><kbd>⌘K</kbd></button>
+  <nav class="top-links" aria-label="External links">
+    <a href="https://rampart.pxxl.click" target="_blank" rel="noreferrer">Product ↗</a>
+    <a href="https://github.com/hqBrimax/rampart" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <a href="https://github.com/NathanOyewole/rampart-docs" target="_blank" rel="noreferrer">Source ↗</a>
+  </nav>
+  <div class="status-chip"><span class="dot"></span> DEVNET · PINNED</div>
+</header>
+<div class="mobile-overlay" hidden></div>
+<div class="shell">
+  <aside class="sidebar"><nav class="nav-tree" aria-label="Documentation pages"><div class="nav-group"><span>Start</span><a href="../index.html">Docs home</a><a href="../quickstart/">Quickstart</a><a href="../what/">What it is</a><a href="../try/">Try it</a></div><div class="nav-group"><span>Deployment and proof</span><a href="../deployment/">Deployment</a><a href="../verification/">Verification</a><a href="../guard-matrix/">Guard matrix</a><a href="../release-check/">Release check</a></div><div class="nav-group"><span>Protocol scope</span><a href="../live/">What is live</a><a href="../not-live/">What is not live</a><a href="../oracle/">Oracle path</a><a href="../dbc/">DBC guard</a><a href="../errors/">Refusal codes</a></div><div class="nav-group"><span>Operations</span><a href="../policies/">Policies</a><a href="../accounts/">Program accounts</a><a href="../threat-model/">Threat model</a><a href="../migration/">Migration</a><a href="../roadmap/">Roadmap</a><a href="../non-claims/">Non-claims</a></div><div class="nav-group"><span>Repository docs</span><a href="../audit/">Security audit</a><a href="../design/" class="on">Design system</a><a href="../gaps/">Known gaps</a><a href="../release-protocol/">Release protocol</a><a href="../roadmap-full/">Full roadmap</a><a href="../repo-changelog/">Repo changelog</a><a href="../readme/">README</a></div></nav></aside>
+  <main id="content">
+    <div class="breadcrumb">DOCS / REPOSITORY DOCS / <b>Design system</b></div>
+    <article class="doc">
+      <header class="doc-head"><div class="badges"><span class="badge devnet">Devnet</span><span class="badge plain">No mainnet</span></div><h1>Design system</h1><p class="lead">Product principles and visual design system.</p></header>
+      <div class="doc-body"><h2 id="product-principles">Product principles</h2>
 <ul><li>Explain enforcement before features: an agent requests; the program evaluates; the instruction either moves funds or reverts.</li><li>Treat operational data as evidence. Never substitute fixture values for live API state.</li><li>Label deployment scope on every security claim: deployed devnet, source/CI only, or planned.</li><li>Dense, legible infrastructure UI; decoration never outranks comprehension.</li></ul>
-<h2>Visual tokens</h2>
+<h2 id="visual-tokens">Visual tokens</h2>
 <div class="table-scroll"><table><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody><tr><td><code>--bg</code></td><td><code>#090b0d</code></td><td>page canvas</td></tr><tr><td><code>--surface</code></td><td><code>#101418</code></td><td>navigation and panels</td></tr><tr><td><code>--surface-raised</code></td><td><code>#151b20</code></td><td>nested data surfaces</td></tr><tr><td><code>--line</code></td><td><code>#273139</code></td><td>dividers and boundaries</td></tr><tr><td><code>--text</code></td><td><code>#edf2ef</code></td><td>primary text</td></tr><tr><td><code>--muted</code></td><td><code>#89969a</code></td><td>secondary text</td></tr><tr><td><code>--accent</code></td><td><code>#a3e6bd</code></td><td>primary actions and positive state</td></tr><tr><td><code>--warning</code></td><td><code>#e7bd79</code></td><td>degraded / caution</td></tr><tr><td><code>--danger</code></td><td><code>#e58b8b</code></td><td>refusal / failure</td></tr><tr><td><code>--mono</code></td><td>system monospace stack</td><td>addresses, codes, values</td></tr></tbody></table></div>
-<h2>Typography</h2>
+<h2 id="typography">Typography</h2>
 <p>Use system sans-serif for reading and a system monospace stack for identifiers, code, statuses, and numeric telemetry. Headlines are compact, high-contrast, and sentence case. Avoid display fonts that reduce legibility.</p>
-<h2>Spacing and layout</h2>
+<h2 id="spacing-and-layout">Spacing and layout</h2>
 <p>Use a 4px base scale (4, 8, 12, 16, 24, 32, 48, 64, 88). Content width is capped at 1200px with 24px desktop gutters and 16px mobile gutters. Use 1px borders and square-to-small-radius geometry; reserve larger radii for controls only.</p>
-<h2>Components</h2>
+<h2 id="components">Components</h2>
 <ul><li>Header: persistent, semantic navigation; active page is clear; mobile links wrap without overflow.</li><li>Buttons: 44px minimum height, explicit disabled state, visible focus ring.</li><li>Section headings: eyebrow, title, concise explanatory copy.</li><li>Status indicators: text plus restrained color; never color alone.</li><li>Data rows: label/value alignment; identifiers wrap safely.</li><li>Demo: separate API availability, token authorization, execution status, and returned steps.</li><li>Empty/error/loading states: explicit copy; never imply success while data is unavailable.</li><li>Documentation: readable measure, clear sub-navigation, tables scroll within their own container.</li></ul>
-<h2>Responsive breakpoints</h2>
+<h2 id="responsive-breakpoints">Responsive breakpoints</h2>
 <ul><li>Wide: 1120px and above; two-column operational layout.</li><li>Tablet: 760–1119px; stack hero and dashboard, allow two-column telemetry.</li><li>Mobile: below 760px; single-column layout, wrapped navigation, full-width actions and horizontally contained tables.</li></ul>
-<h2>Interaction</h2>
+<h2 id="interaction">Interaction</h2>
 <p>Use native links and buttons. Keep the demo token in component memory only and send it in the <code>x-rampart-token</code> header. Do not persist credentials or put them in URLs. Surface HTTP 401, 403, 409, 5xx, malformed responses, and network failures distinctly.</p>
-<h2>Motion</h2>
+<h2 id="motion">Motion</h2>
 <p>Motion is optional and brief. Respect <code>prefers-reduced-motion</code>; no looping decorative animation or motion that implies live activity.</p>
-<h2>Accessibility</h2>
-<p>Semantic landmarks and heading order; explicit form labels; keyboard-operable controls; visible focus; 44px touch targets; sufficient contrast; reduced-motion support; status and errors announced with appropriate live regions.</p><footer><a href="../index.html">Docs index</a> · Solana devnet · No mainnet · No token</footer></article></main></div></body></html>
+<h2 id="accessibility">Accessibility</h2>
+<p>Semantic landmarks and heading order; explicit form labels; keyboard-operable controls; visible focus; 44px touch targets; sufficient contrast; reduced-motion support; status and errors announced with appropriate live regions.</p></div>
+      <nav class="pager"><a class="previous" href="../audit/"><small>previous</small>Security audit</a><a class="next" href="../gaps/"><small>next</small>Known gaps</a></nav>
+    </article>
+  </main>
+  <aside class="rail">
+      <section class="rail-section"><div class="rail-title">On this page</div><nav class="toc" aria-label="On this page"><a href="#product-principles">Product principles</a><a href="#visual-tokens">Visual tokens</a><a href="#typography">Typography</a><a href="#spacing-and-layout">Spacing and layout</a><a href="#components">Components</a><a href="#responsive-breakpoints">Responsive breakpoints</a><a href="#interaction">Interaction</a><a href="#motion">Motion</a><a href="#accessibility">Accessibility</a></nav></section>
+      <section class="rail-section"><div class="rail-title">Deployment pin</div><div class="pin-card">
+        <span>ELF digest</span><code>78655ed3…ace59</code><span>Upgrade authority</span><code>2QXP…S5h</code>
+        <a href="../deployment/">Verify identity →</a>
+      </div></section>
+      <section class="rail-section"><div class="rail-title">Trust checks</div><div class="rail-links">
+        <a href="../verification/">Verification commands</a>
+        <a href="../guard-matrix/">Guard matrix evidence</a>
+        <a href="../release-check/">Release check protocol</a>
+        <a href="https://rampart.pxxl.click/status" target="_blank" rel="noreferrer">Live status ↗</a>
+      </div></section>
+    </aside>
+</div>
+<footer class="site-footer"><span>Rampart docs · Solana devnet · no mainnet · no token</span><span>Built from public evidence and pinned identities</span></footer>
+<div class="search-modal" hidden><div class="search-panel" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="search-row"><input class="search-input" type="search" placeholder="Search docs, commands, codes…" autocomplete="off"><button class="search-close" type="button" data-close-search>ESC</button></div>
+  <div class="search-results"></div>
+</div></div>
+<script src="../assets/app.js" defer></script></body></html>

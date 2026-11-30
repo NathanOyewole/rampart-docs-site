@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "index",
+    "title": "Docs home",
+    "section": "Start",
+    "summary": "Every Rampart doc in one place: deployment proof, guards, limitations, migration and release checks.",
+    "url": "index.html",
+    "text": "# Rampart documentation Rampart is a Solana program that holds an agent's trading capital in a program-owned account. The agent signs a spend request. The program allows it or refuses it. This site is separate from the product site. It describes the pinned devnet binary, what exists only in source, and what is not claimed. | Section | Pages | |---|---| | Start | [[quickstart]], [[what]], [[try]] | | Deployment and proof | [[deployment]], [[verification]], [[guard-matrix]], [[release-check]] | | Protocol scope | [[live]], [[not-live]], [[oracle]], [[dbc]], [[errors]] | | Operations | [[policies]], [[accounts]], [[threat-model]], [[migration]], [[roadmap]], [[non-claims]] | | Repository docs | [[audit]], [[design]], [[gaps]], [[release-protocol]], [[roadmap-full]], [[repo-changelog]], [[readme]] |"
+  },
+  {
+    "slug": "quickstart",
+    "title": "Quickstart",
+    "section": "Start",
+    "summary": "Build locally, run tests and verify the pinned devnet program.",
+    "url": "quickstart/",
+    "text": "# Quickstart No wallet, keys or funded account are needed. ``` git clone https://github.com/hqBrimax/rampart.git cd rampart/client pnpm install pnpm run build:web cd .. python3 scripts/verify-deployment.py cargo test -p rampart ``` The verifier reads ProgramData from two devnet RPCs and checks slot, authority and ELF digest. A PASS means the public claims match the pinned binary. Next: [[deployment]] and [[verification]]."
+  },
+  {
+    "slug": "what",
+    "title": "What it is",
+    "section": "Start",
+    "summary": "The custody model in one page: owner, agent and program.",
+    "url": "what/",
+    "text": "# What it is Rampart is a policy vault for autonomous capital. - The **owner** funds a vault, registers an agent and configures policy. - The **agent** signs a spend request. Its key does not own the treasury. - The **program** evaluates the request before lamports move. A failed guard reverts the instruction. There is no partial execution and no review queue. Scope: Solana devnet only. Mainnet is not deployed. There is no token."
+  },
+  {
+    "slug": "try",
+    "title": "Try it",
+    "section": "Start",
+    "summary": "Use the demo and repo without connecting a wallet.",
+    "url": "try/",
+    "text": "# Try it - Product site: https://rampart.pxxl.click - Live status: https://rampart.pxxl.click/status - GitHub: https://github.com/hqBrimax/rampart The hosted demo provisions a temporary devnet runner with a project sponsor wallet. No wallet connection is required from visitors. The public RUN flow is rate-limited. Operator-only RESET is protected by a server-side token. See [[quickstart]] for local reproduction and [[verification]] for proof commands."
+  },
+  {
+    "slug": "deployment",
+    "title": "Deployment",
+    "section": "Deployment and proof",
+    "summary": "The pinned devnet identity, slot, authority and ELF digest.",
+    "url": "deployment/",
+    "text": "# Deployment Verify these values before relying on any deployed claim. ## Pinned identity | Field | Value | |---|---| | Program | 6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr | | ProgramData | H8Yu9Big2ui1fUfLLhppew7WErFGDW2E4v9Huvt9d74Z | | Deployment slot | 502362992 | | Upgrade authority | 2QXPxqAR41JEDdPgdQp2MX3S4F26xNAX4uDn2sqtvS5h | | ELF SHA-256 | 78655ed3c76acc7291c832790daabdf103c87898f7bbcff4d6b63f5052cace59 | | Commitment | finalized, two RPCs must agree | ## Deployed capabilities Guarded transfer, destination allowlist, per-transaction cap, per-epoch limit, owner freeze and policy timelock. ## Source-only capabilities Feed pin, 150-slot staleness, `refresh_reference` and `guarded_dbc_transfer`. See [[verification]]."
+  },
+  {
+    "slug": "verification",
+    "title": "Verification",
+    "section": "Deployment and proof",
+    "summary": "Commands, CI and the live status pin.",
+    "url": "verification/",
+    "text": "# Verification ## Commands ``` python3 scripts/verify-deployment.py cargo test -p rampart pnpm --dir client run typecheck ``` ## What the checks prove The verifier reads ProgramData from two independent devnet RPCs. It checks slot, authority and ELF digest, then scans docs and public web copy for stale deployment claims. CI runs the verifier on push, pull request and a daily schedule. `build-sbf` runs on push. The status endpoint reports `deployment.matchesPin`. A true value means the hosted page agrees with the pinned binary: https://rampart.pxxl.click/status Before release, run the [[release-check]]."
+  },
+  {
+    "slug": "guard-matrix",
+    "title": "Guard matrix",
+    "section": "Deployment and proof",
+    "summary": "Ten verified devnet refusals and acceptances.",
+    "url": "guard-matrix/",
+    "text": "# Guard matrix Ten cases were executed and recorded in `docs/evidence/guard-matrix.md`. Each result is a finalized devnet transaction. ## Verified cases | Case | Expected | Code | |---|---|---| | Baseline guarded transfer | accepted | 0 | | Destination not allowlisted | rejected | 6004 | | Destination equals treasury | rejected | 6005 | | Zero amount | rejected | 6006 | | Epoch cap exceeded | rejected | 6008 | | Per-transaction cap exceeded | rejected | 6007 | | Agent inactive | rejected | 6003 | | Vault frozen | rejected | 6001 | | Early policy application | rejected | 6016 | | First transfer inside epoch cap | accepted | 0 | ## Scope limit The price path is excluded because the deployed decoder reads the wrong fields. Feed identity, staleness, `refresh_reference` and the DBC guard are source-only. See [[oracle]] and [[dbc]]."
+  },
+  {
+    "slug": "release-check",
+    "title": "Release check",
+    "section": "Deployment and proof",
+    "summary": "Fresh-tester docs-versus-build protocol.",
+    "url": "release-check/",
+    "text": "# Release check Give a new tester the quickstart only. Do not brief them on expected answers. 1. Record commit, date and tester handle. 2. Run the verifier and record program, slot, authority and digest. 3. Check `/api/status` for `matchesPin: true`. 4. Mark every live claim VERIFIED, SOURCE-ONLY or UNVERIFIABLE. 5. Stop at the first unverifiable claim. Record file, line, expected and observed. 6. Fix the docs or code, rerun the verifier and repeat with the same tester. Full protocol in the repo: https://github.com/hqBrimax/rampart/blob/main/docs/RELEASE-CHECK.md Related: [[verification]] and [[deployment]]."
+  },
+  {
+    "slug": "live",
+    "title": "What is live",
+    "section": "Protocol scope",
+    "summary": "Controls actually enforced by the pinned binary.",
+    "url": "live/",
+    "text": "# What is live The pinned devnet program enforces: - destination allowlist - per-transaction USD cap - per-epoch USD limit, roughly 15 minutes despite the `DailyCapExceeded` name - owner freeze - timelock on policy changes, about 24 seconds - owner-only withdrawal; the agent cannot withdraw Evidence: [[guard-matrix]]. Identity: [[deployment]]. The Pyth price path is not claimed as reliable on the deployed binary. See [[oracle]]."
+  },
+  {
+    "slug": "not-live",
+    "title": "What is not live",
+    "section": "Protocol scope",
+    "summary": "Source-only capabilities and known limits.",
+    "url": "not-live/",
+    "text": "# What is not live These exist in source and CI but not in the pinned devnet program: - corrected Pyth field offsets - feed identity pinning - 150-slot publish staleness validation - owner-only `refresh_reference` - Meteora DBC curve guard and the 20–80% tradeable band A source change does not update the deployed binary. Live use needs a verified upgrade or a new program ID. See [[migration]]. No mainnet deployment. No token."
+  },
+  {
+    "slug": "oracle",
+    "title": "Oracle path",
+    "section": "Protocol scope",
+    "summary": "Pyth decoder defect and source-side fixes.",
+    "url": "oracle/",
+    "text": "# Oracle path The deployed Pyth decoder predates the corrected field offsets. Published guard results therefore exclude the price path. Source fixes: - `agg.price` read at `0xD0`, not the EMA field - `agg.status` read at `0xE0` - feed identity pinned at initialization - prices older than 150 slots rejected - `refresh_reference` is owner-only and uses the same pinned feed All of these are source-only until deployment changes. See [[not-live]]."
+  },
+  {
+    "slug": "dbc",
+    "title": "DBC guard",
+    "section": "Protocol scope",
+    "summary": "Meteora DBC curve guard, source only.",
+    "url": "dbc/",
+    "text": "# DBC guard The Meteora DBC curve guard is in source and CI only. - Accepted curve band: 20–80% progress. - `PoolTooLate` is 6025. - The vault gates and releases capital. - Rampart does not call Meteora; a swap would need the pool authority to sign. - Live use needs a verified upgrade or a new program ID. See [[not-live]] and [[migration]]."
+  },
+  {
+    "slug": "errors",
+    "title": "Refusal codes",
+    "section": "Protocol scope",
+    "summary": "Stable error codes and their scope.",
+    "url": "errors/",
+    "text": "# Refusal codes | Code | Name | Scope | |---|---|---| | 6001 | VaultFrozen | deployed | | 6003 | AgentInactive | deployed | | 6004 | DestinationNotAllowed | deployed | | 6005 | TreasuryDestination | deployed | | 6006 | ZeroAmount | deployed | | 6007 | PerTxCapExceeded | deployed | | 6008 | DailyCapExceeded | deployed, epoch not calendar day | | 6016 | PolicyNotEffective | deployed | | 6025 | PoolTooLate | source only | | 6026 | FeedMismatch | source only | | 6027 | StalePrice | source only | Full evidence: [[guard-matrix]]."
+  },
+  {
+    "slug": "policies",
+    "title": "Policies",
+    "section": "Operations",
+    "summary": "Owner, agent and timelock permissions.",
+    "url": "policies/",
+    "text": "# Policies and permissions The owner controls the vault: deposits, withdrawals, agent registration, policy changes, freeze and feed pinning. The agent can only request guarded transfers. It cannot withdraw, freeze, change policy or pin a feed. Policy changes become effective after a timelock of about 24 seconds. This is defence in depth, not the trust boundary. Freeze is immediate and owner-only. See [[threat-model]]."
+  },
+  {
+    "slug": "accounts",
+    "title": "Program accounts",
+    "section": "Operations",
+    "summary": "Program accounts and vault state.",
+    "url": "accounts/",
+    "text": "# Program accounts The vault is a program-derived account. Capital sits in a program-controlled treasury, not in the agent's wallet. Vault state records the owner, pinned price feed, reference price, timelock slots and frozen flag. Policy state records caps, allowlist and pending policy changes. The client reads decoded state where the IDL supports it. Raw transaction construction is used for cases the deployed IDL cannot decode. See [[errors]]."
+  },
+  {
+    "slug": "threat-model",
+    "title": "Threat model",
+    "section": "Operations",
+    "summary": "Trusted roles, untrusted caller and boundaries.",
+    "url": "threat-model/",
+    "text": "# Threat model Trusted: vault owner and program authority. Untrusted: registered agent key. A compromised agent can request a drain. It cannot sign one. The program checks the request before lamports move. A failed guard reverts atomically. The sponsor wallet used by the public demo is server-side and rate-limited. Not claimed: external audit, mainnet deployment, token economics or price-path reliability on the pinned binary."
+  },
+  {
+    "slug": "migration",
+    "title": "Migration",
+    "section": "Operations",
+    "summary": "Moving from the pinned program to a corrected one.",
+    "url": "migration/",
+    "text": "# Migration Migration is the handover plan from the current pinned devnet program to a corrected program. It is not automatic and it is not a token event. ## The decision Either upgrade the pinned program through authority `2QXP…` after digest verification, or deploy a new devnet program ID. ## Owner path for a new program ID 1. Freeze or stop using the old vault. 2. Withdraw remaining capital through the owner-only path. 3. Re-initialize a vault on the new program ID. 4. Re-pin the price feed and re-register the agent. 5. Restore policy, allowlist and caps. 6. Deposit again and verify with the new pin. ## Integrator path Update client config, SDK program ID, pin file, status endpoint, docs and explorer links. Keep the old ID readable and mark it deprecated. Do not silently redirect users. ## Evidence and rollback Record signatures for each move, the new digest and slot, and a rerun guard matrix. If the new program fails, stop use; do not claim the old binary is safe."
+  },
+  {
+    "slug": "roadmap",
+    "title": "Roadmap",
+    "section": "Operations",
+    "summary": "Devnet-first sequence and gates.",
+    "url": "roadmap/",
+    "text": "# Roadmap | Week | Focus | Gate | |---|---|---| | Closeout | Source fixes, docs drift, release check | Verifier PASS and clean docs | | Deploy | Corrected devnet program, new pin, guard matrix | Pin match and ten verified cases | | Integrate | One agent-framework integration | Optional path, no custody change | | Review | External review scope, release candidate | Findings disclosed to owner first | Mainnet requires a separate decision after evidence, review and owner approval. See [[migration]]."
+  },
+  {
+    "slug": "non-claims",
+    "title": "Non-claims",
+    "section": "Operations",
+    "summary": "What Rampart does not claim.",
+    "url": "non-claims/",
+    "text": "# Non-claims Rampart does not claim: - a mainnet deployment - an external audit or formal verification - a token, token economics or a launch - reliable Pyth price guards on the pinned binary - live DBC or `refresh_reference` protection - that source-only code protects deployed capital - automatic migration between program IDs - wallet access or custody of user funds by the website See [[live]], [[not-live]] and [[threat-model]]."
+  },
+  {
+    "slug": "audit",
+    "title": "Security audit",
+    "section": "Repository docs",
+    "summary": "Independent security audit scope, findings and triage.",
+    "url": "audit/",
+    "text": "# Rampart - Security Audit **Date:** 2026-11-10 **Auditor:** anvil (independent read of the whole repo) **Scope:** `programs/rampart`, `programs/oracle-mock`, `client/`, CI, docs **Deployed program:** `6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr` (devnet, upgradeable; authority `2QXP…`, digest-pinned) **Tests:** 35 (23 integration + 12 DBC snapshot) --- ## 1. What Rampart is A Solana program that holds an agent's trading capital in program-owned PDAs and enforces a risk policy inside the instruction that moves funds. The claim: the agent signs, the program decides, and a compromised agent key cannot drain the vault. ## 2. Trust model | Actor | Trusted? | Can do | |---|---|---| | **Owner** | Yes | init, deposit, withdraw, register/unregister agents, freeze, propose/apply policy, refresh reference | | **Agent** | No | request a transfer to an allowlisted destination, within caps, while the price band holds | | **Program** | - | enforce all of the above | The owner is a trusted party by design. Withdraw bypasses freeze; that is the recovery path. This is stated in the docs and in the code comments, and it is a reasonable choice. It means \"Rampart removes the agent as a risk, not the owner.\" ## 3. Findings **Status, 10 November 2026 (post-fix):** Finding 0 fixed (suite compiles), Finding 1 fixed with a test, Finding 3 fixed (documented in source), Finding 4 fixed (documented in source), Finding 5 fixed with a test, Finding 6 open (needs a deployment decision). Finding 2 and Finding 7 are unchanged. See `CHANGELOG.md` for the full record. | # | Severity | Component | Finding | Status | |---|---|---|---| | 0 | **High** | `tests/test_rampart.rs` | **The test suite does not compile. CI has been red since 18 Oct.** | | 1 | Medium | `guarded_transfer` / `propose_policy` | `epoch_len_slots = 0` divides by zero | | 2 | Medium | deployed binary | Feed not pinned in the binary that is live | | 3 | Low | `constants.rs` | Timelock is ~24 seconds, not a meaningful timelock | | 4 | Low | `constants.rs` | \"Daily\" cap is ~15 minutes | | 5 | Low | `pyth.rs` | No staleness window | | 6 | Info | `pyth.rs` | Hardcoded Pyth offsets, no program-id check | | 7 | Info | architecture | An upgradeable authority means a fix reaches the live binary only after a verified upgrade | --- ### Finding 0 - High - the test suite does not compile `cargo test -p rampart` fails to build. Two borrow-checker errors: ``` error[E0503]: cannot use `env.feed` because it was mutably borrowed --> programs/rampart/tests/test_rampart.rs:560:57 error[E0503]: cannot use `env.feed` because it was mutably borrowed --> programs/rampart/tests/test_rampart.rs:588:57 ``` Both are the same shape: ```rust assert_custom( guarded_transfer(&mut env, 5_000_000_000, dest, env.feed), E_DEV_TOO_HIGH, ); ``` `&mut env` and `env.feed` are evaluated in the same call, so the borrow checker rejects it. The fix is one line in each test: ```rust let feed = env.feed; assert_custom(guarded_transfer(&mut env, 5_000_000_000, dest, feed), E_DEV_TOO_HIGH); ``` **This is not a local problem.** The GitHub Actions `build-sbf` workflow runs `cargo test -p rampart` and it fails at the same lines. The last five runs on `main` are all failures, going back to 18 October - **23 days of red CI**. **Why it matters more than it looks.** A test suite that does not compile is a test suite that does not run. Every claim in the README about \"observed refusals\" and every `docs/gaps.md` statement about what the guards do rests on tests that currently cannot execute. It also means a real regression could land unnoticed, because the gate is already down. **Fix:** the two-line change above, plus a check that CI is green. This should be the first commit. --- ### Finding 1 - Medium - `epoch_len_slots = 0` divides by zero `propose_policy` validates the caps and the allowlist length, but **not** `epoch_len_slots`: ```rust if daily_usd_cap_micro == 0 || per_tx_usd_cap_micro == 0 { return err!(ErrorCode::InvalidCap); } if allowlist.l"
+  },
+  {
+    "slug": "design",
+    "title": "Design system",
+    "section": "Repository docs",
+    "summary": "Product principles and visual design system.",
+    "url": "design/",
+    "text": "# Rampart design system ## Product principles - Explain enforcement before features: an agent requests; the program evaluates; the instruction either moves funds or reverts. - Treat operational data as evidence. Never substitute fixture values for live API state. - Label deployment scope on every security claim: deployed devnet, source/CI only, or planned. - Dense, legible infrastructure UI; decoration never outranks comprehension. ## Visual tokens | Token | Value | Use | |---|---|---| | `--bg` | `#090b0d` | page canvas | | `--surface` | `#101418` | navigation and panels | | `--surface-raised` | `#151b20` | nested data surfaces | | `--line` | `#273139` | dividers and boundaries | | `--text` | `#edf2ef` | primary text | | `--muted` | `#89969a` | secondary text | | `--accent` | `#a3e6bd` | primary actions and positive state | | `--warning` | `#e7bd79` | degraded / caution | | `--danger` | `#e58b8b` | refusal / failure | | `--mono` | system monospace stack | addresses, codes, values | ## Typography Use system sans-serif for reading and a system monospace stack for identifiers, code, statuses, and numeric telemetry. Headlines are compact, high-contrast, and sentence case. Avoid display fonts that reduce legibility. ## Spacing and layout Use a 4px base scale (4, 8, 12, 16, 24, 32, 48, 64, 88). Content width is capped at 1200px with 24px desktop gutters and 16px mobile gutters. Use 1px borders and square-to-small-radius geometry; reserve larger radii for controls only. ## Components - Header: persistent, semantic navigation; active page is clear; mobile links wrap without overflow. - Buttons: 44px minimum height, explicit disabled state, visible focus ring. - Section headings: eyebrow, title, concise explanatory copy. - Status indicators: text plus restrained color; never color alone. - Data rows: label/value alignment; identifiers wrap safely. - Demo: separate API availability, token authorization, execution status, and returned steps. - Empty/error/loading states: explicit copy; never imply success while data is unavailable. - Documentation: readable measure, clear sub-navigation, tables scroll within their own container. ## Responsive breakpoints - Wide: 1120px and above; two-column operational layout. - Tablet: 760–1119px; stack hero and dashboard, allow two-column telemetry. - Mobile: below 760px; single-column layout, wrapped navigation, full-width actions and horizontally contained tables. ## Interaction Use native links and buttons. Keep the demo token in component memory only and send it in the `x-rampart-token` header. Do not persist credentials or put them in URLs. Surface HTTP 401, 403, 409, 5xx, malformed responses, and network failures distinctly. ## Motion Motion is optional and brief. Respect `prefers-reduced-motion`; no looping decorative animation or motion that implies live activity. ## Accessibility Semantic landmarks and heading order; explicit form labels; keyboard-operable controls; visible focus; 44px touch targets; sufficient contrast; reduced-motion support; status and errors announced with appropriate live regions."
+  },
+  {
+    "slug": "gaps",
+    "title": "Known gaps",
+    "section": "Repository docs",
+    "summary": "Known deployment gaps and source-only fixes.",
+    "url": "gaps/",
+    "text": "# Gaps Devnet only. The deployed binary at `6Ea4Sq…` predates the source fixes below. Its upgrade authority is `2QXPxqAR41JEDdPgdQp2MX3S4F26xNAX4uDn2sqtvS5h`, so the binary could change; pin its ELF digest before relying on any statement here. FYEO scan, 13 Oct 2026, commit `1f54fe2`. Ten findings. Triage: 1. Stale reference price. High. Real. No update path in the deployed binary. `refresh_reference` is in source for the next program id. Owner only. Same pinned feed. 2. Agent-supplied price feed. Medium. Real, and the same bug as 4 and 7. Source now pins the feed pubkey at init and refuses any other account on a spend. Not in the deployed binary. 3. Withdraw bypasses freeze. Medium. Accepted. Freeze stops the agent. Withdraw is the owner's recovery. The key that set the freeze is the key that can take the funds back. Blocking withdraw would lock the owner out of their own vault. 4. Same as 2. 5. Init snapshots an unchecked feed. Low. The owner is the signer. They choose the feed. The pin stops the agent from swapping it later. No Pyth program-id check, because the demo feed is a mock. 6. Run-token compare. Low. Fixed in the server. Constant-time compare. 7. Same as 2, on the DBC path. Source only. That path is not in the deployed binary. 8. Helius key in error strings. Low. Fixed in the server. Every error detail is redacted. 9. Demo run open by default. Low. Fixed in the server. No token means the endpoint refuses. Set `RAMPART_RUN_TOKEN` on the host if a run should be possible. 10. Same as 5. Info. No reachable exploit. Owner is the only caller. Still open, and still not in any binary: - The staleness window is now in source (150 slots), but it is not in the deployed program. A feed that says trading and has not published still passes on devnet. - `guarded_dbc_transfer` is source and CI only. - No swap. The vault does not call Meteora. Fixed in source since the scan, none of it in the deployed binary: - The Pyth offsets were wrong: the program read the EMA price as the price and padding as the status. Corrected to the real v2 layout (`agg.price` at `0xD0`, `agg.status` at `0xE0`, `agg.pub_slot` at `0xE8`). - A zero epoch length would divide by zero and brick the vault; now refused. - The test suite did not compile, so CI had been red since 18 Oct; the two borrow errors are fixed. Do not move mainnet SOL until the feed pin, the refresh, and a staleness window are in the binary that would hold the funds."
+  },
+  {
+    "slug": "release-protocol",
+    "title": "Release protocol",
+    "section": "Repository docs",
+    "summary": "Full fresh-tester docs-versus-build release protocol.",
+    "url": "release-protocol/",
+    "text": "# Rampart release check — docs vs deployed build Purpose: catch drift between public claims and the deployed devnet program. A tester who stops at the first claim they cannot verify is doing the job correctly. ## When to run - Before any public claim about a new program ID or upgrade. - After every devnet deployment or pin change. - After docs or public-site changes. - Before a release candidate. ## Procedure 1. Use a fresh tester. Give them the `README.md` quickstart only. Do not brief them on known issues, expected answers, or which file is wrong. 2. Record the repo commit, date and tester handle. 3. Run `python3 scripts/verify-deployment.py --json`. Record program ID, deployment slot, authority and ELF digest. 4. Open `https://rampart.pxxl.click/api/status`. Record `deployment.matchesPin` and the reported digest. 5. From `README.md`, copy every claim that says a control is live, deployed or enforced on-chain. For each claim, mark one of: - `VERIFIED` — a command or on-chain read proves it against the pinned program. - `SOURCE-ONLY` — present in source/CI but explicitly not claimed as deployed. - `UNVERIFIABLE` — no reproducible check, wrong program ID, stale wording, or a claim that contradicts the pin. 6. Acceptable evidence for a `VERIFIED` claim: - verifier output from two RPCs; - `/api/status` with `matchesPin: true`; - a finalized signature in `docs/evidence/guard-matrix.md`; - an explorer link tied to the pinned program ID. 7. **Stop at the first `UNVERIFIABLE` claim.** Do not click through. Do not soften it. Record: - file and line; - exact claim; - expected value from docs; - observed value from chain/status; - proposed fix. 8. Fix the docs, site copy or verifier. Re-run `python3 scripts/verify-deployment.py`. Repeat the check with the same tester from step 1. 9. Release only when every deployed claim is `VERIFIED`, every source-only claim is labelled, and there are zero `UNVERIFIABLE` steps. ## Output template ```text Release check — <date> Tester: <handle> Commit: <sha> Verifier: PASS/FAIL Program: <id> Slot: <slot> Authority: <authority> Digest: <sha256> /api/status matchesPin: true/false First unverifiable step: File/line: Claim: Expected: Observed: Proposed fix: Retest result: PASS/FAIL ``` ## Exit criteria - `python3 scripts/verify-deployment.py` passes on both RPCs. - `/api/status` reports `deployment.matchesPin: true`. - Public docs and web copy contain no stale deployment claims. - The tester confirms every live claim with a reproducible command or on-chain read. ## Boundaries Devnet only. No mainnet, no wallet, no keys, no token claims. This check validates words against the pinned build; it does not replace code review or an external audit. ## Sources - `client/deployment-pin.json` — program identity and forbidden-claim list. - `docs/evidence/guard-matrix.md` — finalized refusal evidence. - `README.md` — public claims under test."
+  },
+  {
+    "slug": "roadmap-full",
+    "title": "Full roadmap",
+    "section": "Repository docs",
+    "summary": "Full roadmap with deployment and source boundaries.",
+    "url": "roadmap-full/",
+    "text": "# Rampart roadmap Companion to `AUDIT.md`. This roadmap separates the deployed product, source-only work, and the next delivery milestones. Dates are planning targets, not promises. ## Current state — 17 November 2026 Rampart is a Solana program that holds an agent's capital in program-owned PDAs and enforces policy inside the instruction that moves funds. - **Live:** public product site and sponsor-funded Devnet demo at https://rampart.pxxl.click - **Deployed program:** `6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr`, authority `2QXP...`, ELF digest-pinned (see `client/deployment-pin.json`) - **Verified deployed controls:** destination allowlist, per-transaction USD cap, per-epoch USD cap, owner freeze, timelocked policy changes, owner-authorized withdrawal - **Pyth limitation:** the audit found the deployed decoder reads incorrect fields. The corrected offsets, feed pin, staleness window and reference refresh are source-only. Do not represent the deployed Pyth checks as reliable until a corrected binary is deployed and tested. - **Source-only:** feed pin, reference refresh, 150-slot staleness check, Meteora DBC guard - **CI:** `build-sbf` plus `verify-deployment` on push, PR and daily; `verify-deployment` checks two RPCs and the docs for stale authority claims - **Mainnet:** not deployed; no mainnet funds should be used The public demo has been reported as tested successfully by the founder. Its public RUN endpoint is rate-limited; the operator token protects RESET, not RUN. The sponsor wallet is server-side and must remain funded and protected. ## Product delivery — next four weeks These are proposed milestones for fundraising communication. They must be updated if implementation, review, or external dependencies change. ### Week 1 — Correct the deployed security boundary - Finalize the Pyth decoder correction and account validation in source. - Review feed identity pinning, publish-slot staleness, and reference refresh. - Add or confirm regression tests for each security invariant. - Define the new program ID and migration plan; re-pin the digest before replacing the current deployment. - Publish a deployment checklist that ties every claim to a program ID and test. **Exit evidence:** passing CI, reviewed source diff, tests for each guard, and a written Devnet deployment/migration plan. No claim that the corrected guards are live until the new binary is deployed and independently exercised. ### Week 2 — Deploy and verify the corrected Devnet program - Deploy the reviewed source under a new program ID or via a verified upgrade by the pinned authority. - Re-pin `client/deployment-pin.json` to the new slot, authority and ELF digest. - Run positive and negative scenarios against that exact ID. - Capture transaction signatures and explorer links for each demonstrated guard. - Update the demo configuration, docs, README and old-program deprecation notice. - Publish a migration guide for vault owners and integrators. - Keep `verify-deployment.py` green against the new pin before announcement. **Exit evidence:** new program ID, reproducible test results, transaction evidence, and documentation that distinguishes old and new deployments. ### Week 3 — External integration and review - Choose one agent framework or integration partner; avoid spreading effort across multiple integrations. - Complete one end-to-end integration example and a developer quickstart. - Invite independent builders to run the demo and record their feedback with permission. - Scope an external security review against the exact candidate source and binary. **Exit evidence:** merged integration or reproducible example, named and permissioned feedback, and a written external-review scope. Do not imply an audit has happened until a report exists. ### Week 4 — Release candidate and distribution - Publish the technical paper, architecture, threat model, limitations and migration guide. - Resolve review findings or document accepted risks. - Publish a versioned Devnet"
+  },
+  {
+    "slug": "repo-changelog",
+    "title": "Repo changelog",
+    "section": "Repository docs",
+    "summary": "Full repository changelog and dated decisions.",
+    "url": "repo-changelog/",
+    "text": "# Rampart — Product docs cutover, 30 November 2026 Documentation moved out of the product site into a standalone docs site at https://nathanoyewole.github.io/rampart-docs-site/ . The private source repo is `NathanOyewole/rampart-docs`; the public generated build is `NathanOyewole/rampart-docs-site`. ## Changed - `client/web/src/main.tsx`: removed the in-app Docs route and added a redirect for `/docs` and `/docs/*` to the external docs site. - `client/web/src/App.tsx`, `whitepaper.tsx`, `pages.tsx`: every Docs link now points to the external site with an arrow. - `client/web/src/changelog.ts`: added the public-facing entry for the cutover. - `client/web/src/docs.tsx`: removed from the product build. - `client/deployment-pin.json`: dropped the deleted docs component from the verifier document scan. - `README.md`: documented the external docs site and redirect behaviour. ## Verified - `python3 scripts/verify-deployment.py`: PASS on two RPCs. - `pnpm --dir client run typecheck` and `pnpm --dir client run build:web`: passed. ## Boundaries No deployment, no mainnet, no wallet, no program change. Docs are external; the product site only links and redirects. --- # Rampart — Fresh-tester release check, 30 November 2026 A public note on docs/deployed drift made the release bar concrete: give a new tester only the quickstart, ask them to match documented live claims to the pinned build, and record the first step they cannot verify. ## Added - `docs/RELEASE-CHECK.md`: tester protocol, evidence rules, stop-at-first-mismatch rule, output template and exit criteria. - `client/deployment-pin.json`: release check added to verifier document scan. - `README.md`: release check documented and listed in layout. ## Verified - `python3 scripts/verify-deployment.py`: PASS on two RPCs; release check file contains no stale deployment claims. - No code, deployment or wallet changes. ## Boundaries Devnet only. No mainnet, no wallet, no keys, no token claims. This is a release check, not an audit. --- # Rampart — Public-site deployment wording and verifier coverage, 30 November 2026 The public site still described the devnet deployment as immutable, with a renounced or system-program authority. On-chain state and `client/deployment-pin.json` say the binary is upgradeable, authority `2QXP…`, digest `78655ed3…ace59`. Earlier site wording was wrong. ## Changed - `client/web/src/App.tsx`, `docs.tsx`, `whitepaper.tsx`, `changelog.ts`: corrected deployment claims. The site now says digest-pinned, upgradeable, authority `2QXP…`. - `client/deployment-pin.json`: added the four public web source files to the verifier's document scan and added the stale authority phrase `renounced` to forbidden claims; earlier wording was wrong. - `README.md`: documented the expanded scan. ## Verified - `python3 scripts/verify-deployment.py`: PASS on two RPCs; docs and web source contain no stale deployment claims. - `pnpm --dir client run typecheck`: passed. - `cargo test -p rampart`: 40 tests passed (3 unit, 12 DBC snapshot, 25 litesvm integration). ## Boundaries No deployment, no mainnet, no wallet, no program change. The pinned binary remains upgradeable and identified by digest. Source-only capabilities remain source-only. --- # Rampart — Repository metadata and discoverability, 26 November 2026 A DevSpot repo assessment flagged missing test structure, containerization and a declared tech stack. Those were metadata/discoverability gaps, not missing capabilities: Rust tests and `client/Dockerfile` already existed. This entry makes them explicit without changing deployed behaviour. ## Added - `README.md` now has a Tech stack table: Rust/Anchor/Solana, TypeScript/Node/pnpm/Vite/Express, Python verifier, GitHub Actions, devnet-only. - `README.md` now has reproducible local commands for SBF builds, `cargo test -p rampart`, TypeScript check and the deployment verifier. - `docker-compose.yml` builds the existing `client/Dockerfile`; it is a local wrapper, not a second deploy path. No s"
+  },
+  {
+    "slug": "readme",
+    "title": "README",
+    "section": "Repository docs",
+    "summary": "Full repository README and reproduction commands.",
+    "url": "readme/",
+    "text": "# Rampart On-chain policy vaults for trading agents on Solana. The agent signs. The program decides. Funds sit in program-owned PDAs, and the policy is enforced in the instruction that moves them. A compromised agent key can request a drain. It cannot sign one. Live demo: [rampart.pxxl.click](https://rampart.pxxl.click) First commit 22 September 2026 (`e993972`, the policy vault and CI). Submitted to Colosseum World's Fair on 9 October 2026. No earlier history. ## Tech stack | Layer | Stack | |---|---| | On-chain program | Rust 2021, Anchor 1.2, Solana CLI 4.3, `litesvm` tests | | Client / demo | TypeScript, Node 22, pnpm 12.9, Vite, Express, `tsx` | | Verification | Python 3, two-RPC deployment pin verifier | | CI | GitHub Actions: SBF build + Rust tests, TypeScript check, deployment pin, adversarial guard matrix | | Network | Devnet only. No mainnet deployment or main-wallet access. | The deployable unit is the long-running Express/SPA image in `client/Dockerfile`. `docker-compose.yml` at the repo root builds that same image; it is a convenience wrapper, not a second deploy path. ## What is live The devnet program is pinned to deployment slot `502362992`, ProgramData `H8Yu9Big2ui1fUfLLhppew7WErFGDW2E4v9Huvt9d74Z`, and ELF digest (bytes from offset 45) `78655ed3c76acc7291c832790daabdf103c87898f7bbcff4d6b63f5052cace59`. The upgrade authority is **not** the system program. On-chain, the authority Option tag is `1` (Some) and decodes to `2QXPxqAR41JEDdPgdQp2MX3S4F26xNAX4uDn2sqtvS5h`. Earlier versions of this README claimed `solana program deploy --final` with a system-program authority; that claim was wrong and has been corrected. Treat the binary as upgradeable: verify the digest before relying on any statement about deployed behavior. `scripts/verify-deployment.py` does this against two independent RPCs. | | Source | CI | Devnet `6Ea4Sq…` | |---|---|---|---| | `guarded_transfer` and the guard stack below | yes | yes | yes | | `guarded_dbc_transfer` and the 20–80% curve band | yes | yes | no | The DBC path needs a new program id. It is not in the binary a judge hits. Verify the deployed payload: `python3 scripts/verify-deployment.py` (or `pnpm --dir client verify:deployment`). It reads ProgramData from two independent RPCs and checks the slot, authority and ELF digest above. It runs on every push, PR and daily in CI. `/api/status` also reports the live pin match. The same scan checks the public web source (`client/web/src/App.tsx`, `main.tsx`, `pages.tsx`, `whitepaper.tsx`, `changelog.ts`) for stale deployment claims. Do not describe the program as immutable. Documentation lives on a separate site at https://nathanoyewole.github.io/rampart-docs-site/ . The product site keeps only external Docs links with an arrow; legacy `/docs` paths redirect there. The in-app docs component and route were removed. Before calling a build release-ready, run the fresh-tester release check in `docs/RELEASE-CHECK.md`: a tester gets only the quickstart, matches every live claim to the pinned build, and stops at the first claim they cannot verify. ## Guards On the live instruction, before lamports move: - destination allowlist - per-tx USD cap - per-epoch USD cap (a ~15 minute rate limit, despite the `DailyCapExceeded` name) - Pyth price checks are **not claimed as reliable on the deployed binary**; the deployed decoder predates the corrected offsets (see `AUDIT.md` and `docs/gaps.md`) - owner freeze - timelock on policy changes (~24 seconds; a defence-in-depth control, not the trust boundary) - agent cannot withdraw (withdraw requires the owner signature; the transaction is never sent) Observed refusals from the devnet demo: | Refusal | Code | |---|---| | `DestinationNotAllowed` | 6004 | | `PerTxCapExceeded` | 6007 | | `DailyCapExceeded` | 6008 | | `VaultFrozen` | 6001 | | `PolicyNotEffective` | 6016 | The deployed program's Pyth decoder was found to read incorrect fields. The corrected decoder, feed pinning, staleness window, and reference refresh"
+  }
+]

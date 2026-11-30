@@ -1,0 +1,30 @@
+# Rampart docs index
+
+Source: https://nathanoyewole.github.io/rampart-docs-site/
+
+- [Docs home](https://nathanoyewole.github.io/rampart-docs-site/index.html): Every Rampart doc in one place: deployment proof, guards, limitations, migration and release checks.
+- [Quickstart](https://nathanoyewole.github.io/rampart-docs-site/quickstart/): Build locally, run tests and verify the pinned devnet program.
+- [What it is](https://nathanoyewole.github.io/rampart-docs-site/what/): The custody model in one page: owner, agent and program.
+- [Try it](https://nathanoyewole.github.io/rampart-docs-site/try/): Use the demo and repo without connecting a wallet.
+- [Deployment](https://nathanoyewole.github.io/rampart-docs-site/deployment/): The pinned devnet identity, slot, authority and ELF digest.
+- [Verification](https://nathanoyewole.github.io/rampart-docs-site/verification/): Commands, CI and the live status pin.
+- [Guard matrix](https://nathanoyewole.github.io/rampart-docs-site/guard-matrix/): Ten verified devnet refusals and acceptances.
+- [Release check](https://nathanoyewole.github.io/rampart-docs-site/release-check/): Fresh-tester docs-versus-build protocol.
+- [What is live](https://nathanoyewole.github.io/rampart-docs-site/live/): Controls actually enforced by the pinned binary.
+- [What is not live](https://nathanoyewole.github.io/rampart-docs-site/not-live/): Source-only capabilities and known limits.
+- [Oracle path](https://nathanoyewole.github.io/rampart-docs-site/oracle/): Pyth decoder defect and source-side fixes.
+- [DBC guard](https://nathanoyewole.github.io/rampart-docs-site/dbc/): Meteora DBC curve guard, source only.
+- [Refusal codes](https://nathanoyewole.github.io/rampart-docs-site/errors/): Stable error codes and their scope.
+- [Policies](https://nathanoyewole.github.io/rampart-docs-site/policies/): Owner, agent and timelock permissions.
+- [Program accounts](https://nathanoyewole.github.io/rampart-docs-site/accounts/): Program accounts and vault state.
+- [Threat model](https://nathanoyewole.github.io/rampart-docs-site/threat-model/): Trusted roles, untrusted caller and boundaries.
+- [Migration](https://nathanoyewole.github.io/rampart-docs-site/migration/): Moving from the pinned program to a corrected one.
+- [Roadmap](https://nathanoyewole.github.io/rampart-docs-site/roadmap/): Devnet-first sequence and gates.
+- [Non-claims](https://nathanoyewole.github.io/rampart-docs-site/non-claims/): What Rampart does not claim.
+- [Security audit](https://nathanoyewole.github.io/rampart-docs-site/audit/): Independent security audit scope, findings and triage.
+- [Design system](https://nathanoyewole.github.io/rampart-docs-site/design/): Product principles and visual design system.
+- [Known gaps](https://nathanoyewole.github.io/rampart-docs-site/gaps/): Known deployment gaps and source-only fixes.
+- [Release protocol](https://nathanoyewole.github.io/rampart-docs-site/release-protocol/): Full fresh-tester docs-versus-build release protocol.
+- [Full roadmap](https://nathanoyewole.github.io/rampart-docs-site/roadmap-full/): Full roadmap with deployment and source boundaries.
+- [Repo changelog](https://nathanoyewole.github.io/rampart-docs-site/repo-changelog/): Full repository changelog and dated decisions.
+- [README](https://nathanoyewole.github.io/rampart-docs-site/readme/): Full repository README and reproduction commands.
