@@ -1,0 +1,9 @@
+# Netlify redirects for legacy docs paths
+/deployment-pin/  /deployment/  301
+/verify/  /verification/  301
+/redteam/  /guard-matrix/  301
+/guards/  /live/  301
+/limitations/  /not-live/  301
+/oracle-fix/  /oracle/  301
+/getting-started/  /quickstart/  301
+/release/  /release-check/  301

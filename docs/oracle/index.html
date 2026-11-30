@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oracle path — Rampart docs</title><meta name="description" content="Pyth decoder defect and source-side fixes.">
+<link rel="stylesheet" href="../assets/style.css"></head>
+<body><header class="topbar"><a class="brand" href="../index.html"><span>R</span> RAMPART DOCS</a>
+<nav><a href="https://rampart.pxxl.click">Product ↗</a><a href="https://github.com/hqBrimax/rampart">GitHub ↗</a><a href="https://rampart.pxxl.click/status">Status ↗</a></nav></header>
+<div class="layout"><nav class="side-nav" aria-label="Documentation pages"><div class="nav-group"><span>Start</span><a href="../index.html">Docs home</a><a href="../quickstart/">Quickstart</a><a href="../what/">What it is</a><a href="../try/">Try it</a></div><div class="nav-group"><span>Deployment and proof</span><a href="../deployment/">Deployment</a><a href="../verification/">Verification</a><a href="../guard-matrix/">Guard matrix</a><a href="../release-check/">Release check</a></div><div class="nav-group"><span>Protocol scope</span><a href="../live/">What is live</a><a href="../not-live/">What is not live</a><a href="../oracle/" class="on">Oracle path</a><a href="../dbc/">DBC guard</a><a href="../errors/">Refusal codes</a></div><div class="nav-group"><span>Operations</span><a href="../policies/">Policies</a><a href="../accounts/">Program accounts</a><a href="../threat-model/">Threat model</a><a href="../migration/">Migration</a><a href="../roadmap/">Roadmap</a><a href="../non-claims/">Non-claims</a></div></nav><main><article><p class="eyebrow">RAMPART / DOCUMENTATION</p><h1>Oracle path</h1>
+<p class="lead">Pyth decoder defect and source-side fixes.</p><h1>Oracle path</h1>
+<p>The deployed Pyth decoder predates the corrected field offsets. Published guard results therefore exclude the price path.</p>
+<p>Source fixes:</p>
+<ul><li><code>agg.price</code> read at <code>0xD0</code>, not the EMA field</li><li><code>agg.status</code> read at <code>0xE0</code></li><li>feed identity pinned at initialization</li><li>prices older than 150 slots rejected</li><li><code>refresh_reference</code> is owner-only and uses the same pinned feed</li></ul>
+<p>All of these are source-only until deployment changes. See <a href="../not-live/">What is not live</a>.</p><footer><a href="../index.html">Docs index</a> · Solana devnet · No mainnet · No token</footer></article></main></div></body></html>
