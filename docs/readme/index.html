@@ -31,7 +31,7 @@
 <div class="table-scroll"><table><thead><tr><th>Layer</th><th>Stack</th></tr></thead><tbody><tr><td>On-chain program</td><td>Rust 2021, Anchor 1.2, Solana CLI 4.3, <code>litesvm</code> tests</td></tr><tr><td>Client / demo</td><td>TypeScript, Node 22, pnpm 12.9, Vite, Express, <code>tsx</code></td></tr><tr><td>Verification</td><td>Python 3, two-RPC deployment pin verifier</td></tr><tr><td>CI</td><td>GitHub Actions: SBF build + Rust tests, TypeScript check, deployment pin, adversarial guard matrix</td></tr><tr><td>Network</td><td>Devnet only. No mainnet deployment or main-wallet access.</td></tr></tbody></table></div>
 <p>The deployable unit is the long-running Express/SPA image in <code>client/Dockerfile</code>. <code>docker-compose.yml</code> at the repo root builds that same image; it is a convenience wrapper, not a second deploy path.</p>
 <h2 id="what-is-live">What is live</h2>
-<p>The devnet program is pinned to deployment slot <code>502362992</code>, ProgramData <code>H8Yu9Big2ui1fUfLLhppew7WErFGDW2E4v9Huvt9d74Z</code>, and ELF digest (bytes from offset 45) <code>78655ed3c76acc7291c832790daabdf103c87898f7bbcff4d6b63f5052cace59</code>.</p>
+<p>The devnet program is pinned to deployment slot <code>528389725</code>, ProgramData <code>H8Yu9Big2ui1fUfLLhppew7WErFGDW2E4v9Huvt9d74Z</code>, and ELF digest (bytes from offset 45) <code>fcef1faaa2f5573556355fe31612dd5154bbb658b6e14fbb494b115a7b73a456</code>.</p>
 <p>The upgrade authority is <strong>not</strong> the system program. On-chain, the authority Option tag is <code>1</code> (Some) and decodes to <code>2QXPxqAR41JEDdPgdQp2MX3S4F26xNAX4uDn2sqtvS5h</code>. Earlier versions of this README claimed <code>solana program deploy --final</code> with a system-program authority; that claim was wrong and has been corrected. Treat the binary as upgradeable: verify the digest before relying on any statement about deployed behavior. <code>scripts/verify-deployment.py</code> does this against two independent RPCs.</p>
 <div class="table-scroll"><table><thead><tr><th></th><th>Source</th><th>CI</th><th>Devnet <code>6Ea4Sq…</code></th></tr></thead><tbody><tr><td><code>guarded_transfer</code> and the guard stack below</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><code>guarded_dbc_transfer</code> and the 20–80% curve band</td><td>yes</td><td>yes</td><td>no</td></tr></tbody></table></div>
 <p>The DBC path needs a new program id. It is not in the binary a judge hits.</p>
@@ -103,7 +103,7 @@ docs/gaps.md              what is not built</code></pre>
   <aside class="rail">
       <section class="rail-section"><div class="rail-title">On this page</div><nav class="toc" aria-label="On this page"><a href="#tech-stack">Tech stack</a><a href="#what-is-live">What is live</a><a href="#guards">Guards</a><a href="#accounts">Accounts</a><a href="#dbc-guard">DBC guard</a><a href="#demo">Demo</a><a href="#host">Host</a><a href="#adversarial-guard-matrix">Adversarial guard matrix</a><a href="#tests">Tests</a><a href="#layout">Layout</a><a href="#not-built">Not built</a></nav></section>
       <section class="rail-section"><div class="rail-title">Deployment pin</div><div class="pin-card">
-        <span>ELF digest</span><code>78655ed3…ace59</code><span>Upgrade authority</span><code>2QXP…S5h</code>
+        <span>ELF digest</span><code>fcef…a456</code><span>Upgrade authority</span><code>2QXP…S5h</code>
         <a href="../deployment/">Verify identity →</a>
       </div></section>
       <section class="rail-section"><div class="rail-title">Trust checks</div><div class="rail-links">
